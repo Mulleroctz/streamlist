@@ -1,0 +1,153 @@
+ID,Nombre,Tipo principal,Tipo secundario,Tipos,Habilidades,Altura (m),Peso (kg),Imagen,Generación,Año debut generación,PS,Ataque,Defensa,Ataque especial,Defensa especial,Velocidad
+1,Bulbasaur,Planta,Veneno,"Planta, Veneno","overgrow, chlorophyll",0.7,6.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png,1,1996,45,49,49,65,65,45
+2,Ivysaur,Planta,Veneno,"Planta, Veneno","overgrow, chlorophyll",1.0,13.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png,1,1996,60,62,63,80,80,60
+3,Venusaur,Planta,Veneno,"Planta, Veneno","overgrow, chlorophyll",2.0,100.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png,1,1996,80,82,83,100,100,80
+4,Charmander,Fuego,,Fuego,"blaze, solar-power",0.6,8.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png,1,1996,39,52,43,60,50,65
+5,Charmeleon,Fuego,,Fuego,"blaze, solar-power",1.1,19.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png,1,1996,58,64,58,80,65,80
+6,Charizard,Fuego,Volador,"Fuego, Volador","blaze, solar-power",1.7,90.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png,1,1996,78,84,78,109,85,100
+7,Squirtle,Agua,,Agua,"torrent, rain-dish",0.5,9.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png,1,1996,44,48,65,50,64,43
+8,Wartortle,Agua,,Agua,"torrent, rain-dish",1.0,22.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png,1,1996,59,63,80,65,80,58
+9,Blastoise,Agua,,Agua,"torrent, rain-dish",1.6,85.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png,1,1996,79,83,100,85,105,78
+10,Caterpie,Bicho,,Bicho,"shield-dust, run-away",0.3,2.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png,1,1996,45,30,35,20,20,45
+11,Metapod,Bicho,,Bicho,shed-skin,0.7,9.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png,1,1996,50,20,55,25,25,30
+12,Butterfree,Bicho,Volador,"Bicho, Volador","compound-eyes, tinted-lens",1.1,32.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png,1,1996,60,45,50,90,80,70
+13,Weedle,Bicho,Veneno,"Bicho, Veneno","shield-dust, run-away",0.3,3.2,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png,1,1996,40,35,30,20,20,50
+14,Kakuna,Bicho,Veneno,"Bicho, Veneno",shed-skin,0.6,10.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png,1,1996,45,25,50,25,25,35
+15,Beedrill,Bicho,Veneno,"Bicho, Veneno","swarm, sniper",1.0,29.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png,1,1996,65,90,40,45,80,75
+16,Pidgey,Normal,Volador,"Normal, Volador","keen-eye, tangled-feet, big-pecks",0.3,1.8,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png,1,1996,40,45,40,35,35,56
+17,Pidgeotto,Normal,Volador,"Normal, Volador","keen-eye, tangled-feet, big-pecks",1.1,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/17.png,1,1996,63,60,55,50,50,71
+18,Pidgeot,Normal,Volador,"Normal, Volador","keen-eye, tangled-feet, big-pecks",1.5,39.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png,1,1996,83,80,75,70,70,101
+19,Rattata,Normal,,Normal,"run-away, guts, hustle",0.3,3.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png,1,1996,30,56,35,25,35,72
+20,Raticate,Normal,,Normal,"run-away, guts, hustle",0.7,18.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/20.png,1,1996,55,81,60,50,70,97
+21,Spearow,Normal,Volador,"Normal, Volador","keen-eye, sniper",0.3,2.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/21.png,1,1996,40,60,30,31,31,70
+22,Fearow,Normal,Volador,"Normal, Volador","keen-eye, sniper",1.2,38.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png,1,1996,65,90,65,61,61,100
+23,Ekans,Veneno,,Veneno,"intimidate, shed-skin, unnerve",2.0,6.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png,1,1996,35,60,44,40,54,55
+24,Arbok,Veneno,,Veneno,"intimidate, shed-skin, unnerve",3.5,65.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png,1,1996,60,95,69,65,79,80
+25,Pikachu,Eléctrico,,Eléctrico,"static, lightning-rod",0.4,6.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png,1,1996,35,55,40,50,50,90
+26,Raichu,Eléctrico,,Eléctrico,"static, lightning-rod",0.8,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png,1,1996,60,90,55,90,80,110
+27,Sandshrew,Tierra,,Tierra,"sand-veil, sand-rush",0.6,12.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png,1,1996,50,75,85,20,30,40
+28,Sandslash,Tierra,,Tierra,"sand-veil, sand-rush",1.0,29.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png,1,1996,75,100,110,45,55,65
+29,Nidoran F,Veneno,,Veneno,"poison-point, rivalry, hustle",0.4,7.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png,1,1996,55,47,52,40,40,41
+30,Nidorina,Veneno,,Veneno,"poison-point, rivalry, hustle",0.8,20.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/30.png,1,1996,70,62,67,55,55,56
+31,Nidoqueen,Veneno,Tierra,"Veneno, Tierra","poison-point, rivalry, sheer-force",1.3,60.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/31.png,1,1996,90,92,87,75,85,76
+32,Nidoran M,Veneno,,Veneno,"poison-point, rivalry, hustle",0.5,9.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png,1,1996,46,57,40,40,40,50
+33,Nidorino,Veneno,,Veneno,"poison-point, rivalry, hustle",0.9,19.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/33.png,1,1996,61,72,57,55,55,65
+34,Nidoking,Veneno,Tierra,"Veneno, Tierra","poison-point, rivalry, sheer-force",1.4,62.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/34.png,1,1996,81,102,77,85,75,85
+35,Clefairy,Hada,,Hada,"cute-charm, magic-guard, friend-guard",0.6,7.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/35.png,1,1996,70,45,48,60,65,35
+36,Clefable,Hada,,Hada,"cute-charm, magic-guard, unaware",1.3,40.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/36.png,1,1996,95,70,73,95,90,60
+37,Vulpix,Fuego,,Fuego,"flash-fire, drought",0.6,9.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png,1,1996,38,41,40,50,65,65
+38,Ninetales,Fuego,,Fuego,"flash-fire, drought",1.1,19.9,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png,1,1996,73,76,75,81,100,100
+39,Jigglypuff,Normal,Hada,"Normal, Hada","cute-charm, competitive, friend-guard",0.5,5.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png,1,1996,115,45,20,45,25,20
+40,Wigglytuff,Normal,Hada,"Normal, Hada","cute-charm, competitive, frisk",1.0,12.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/40.png,1,1996,140,70,45,85,50,45
+41,Zubat,Veneno,Volador,"Veneno, Volador","inner-focus, infiltrator",0.8,7.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/41.png,1,1996,40,45,35,30,40,55
+42,Golbat,Veneno,Volador,"Veneno, Volador","inner-focus, infiltrator",1.6,55.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/42.png,1,1996,75,80,70,65,75,90
+43,Oddish,Planta,Veneno,"Planta, Veneno","chlorophyll, run-away",0.5,5.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png,1,1996,45,50,55,75,65,30
+44,Gloom,Planta,Veneno,"Planta, Veneno","chlorophyll, stench",0.8,8.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/44.png,1,1996,60,65,70,85,75,40
+45,Vileplume,Planta,Veneno,"Planta, Veneno","chlorophyll, effect-spore",1.2,18.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/45.png,1,1996,75,80,85,110,90,50
+46,Paras,Bicho,Planta,"Bicho, Planta","effect-spore, dry-skin, damp",0.3,5.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/46.png,1,1996,35,70,55,45,55,25
+47,Parasect,Bicho,Planta,"Bicho, Planta","effect-spore, dry-skin, damp",1.0,29.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/47.png,1,1996,60,95,80,60,80,30
+48,Venonat,Bicho,Veneno,"Bicho, Veneno","compound-eyes, tinted-lens, run-away",1.0,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/48.png,1,1996,60,55,50,40,55,45
+49,Venomoth,Bicho,Veneno,"Bicho, Veneno","shield-dust, tinted-lens, wonder-skin",1.5,12.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/49.png,1,1996,70,65,60,90,75,90
+50,Diglett,Tierra,,Tierra,"sand-veil, arena-trap, sand-force",0.2,0.8,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png,1,1996,10,55,25,35,45,95
+51,Dugtrio,Tierra,,Tierra,"sand-veil, arena-trap, sand-force",0.7,33.3,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/51.png,1,1996,35,100,50,50,70,120
+52,Meowth,Normal,,Normal,"pickup, technician, unnerve",0.4,4.2,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png,1,1996,40,45,35,40,40,90
+53,Persian,Normal,,Normal,"limber, technician, unnerve",1.0,32.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/53.png,1,1996,65,70,60,65,65,115
+54,Psyduck,Agua,,Agua,"damp, cloud-nine, swift-swim",0.8,19.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png,1,1996,50,52,48,65,50,55
+55,Golduck,Agua,,Agua,"damp, cloud-nine, swift-swim",1.7,76.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/55.png,1,1996,80,82,78,95,80,85
+56,Mankey,Lucha,,Lucha,"vital-spirit, anger-point, defiant",0.5,28.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png,1,1996,40,80,35,35,45,70
+57,Primeape,Lucha,,Lucha,"vital-spirit, anger-point, defiant",1.0,32.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png,1,1996,65,105,60,60,70,95
+58,Growlithe,Fuego,,Fuego,"intimidate, flash-fire, justified",0.7,19.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/58.png,1,1996,55,70,45,70,50,60
+59,Arcanine,Fuego,,Fuego,"intimidate, flash-fire, justified",1.9,155.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png,1,1996,90,110,80,100,80,95
+60,Poliwag,Agua,,Agua,"water-absorb, damp, swift-swim",0.6,12.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/60.png,1,1996,40,50,40,40,40,90
+61,Poliwhirl,Agua,,Agua,"water-absorb, damp, swift-swim",1.0,20.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/61.png,1,1996,65,65,65,50,50,90
+62,Poliwrath,Agua,Lucha,"Agua, Lucha","water-absorb, damp, swift-swim",1.3,54.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/62.png,1,1996,90,95,95,70,90,70
+63,Abra,Psíquico,,Psíquico,"synchronize, inner-focus, magic-guard",0.9,19.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/63.png,1,1996,25,20,15,105,55,90
+64,Kadabra,Psíquico,,Psíquico,"synchronize, inner-focus, magic-guard",1.3,56.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/64.png,1,1996,40,35,30,120,70,105
+65,Alakazam,Psíquico,,Psíquico,"synchronize, inner-focus, magic-guard",1.5,48.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png,1,1996,55,50,45,135,95,120
+66,Machop,Lucha,,Lucha,"guts, no-guard, steadfast",0.8,19.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png,1,1996,70,80,50,35,35,35
+67,Machoke,Lucha,,Lucha,"guts, no-guard, steadfast",1.5,70.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/67.png,1,1996,80,100,70,50,60,45
+68,Machamp,Lucha,,Lucha,"guts, no-guard, steadfast",1.6,130.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png,1,1996,90,130,80,65,85,55
+69,Bellsprout,Planta,Veneno,"Planta, Veneno","chlorophyll, gluttony",0.7,4.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/69.png,1,1996,50,75,35,70,30,40
+70,Weepinbell,Planta,Veneno,"Planta, Veneno","chlorophyll, gluttony",1.0,6.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png,1,1996,65,90,50,85,45,55
+71,Victreebel,Planta,Veneno,"Planta, Veneno","chlorophyll, gluttony",1.7,15.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png,1,1996,80,105,65,100,70,70
+72,Tentacool,Agua,Veneno,"Agua, Veneno","clear-body, liquid-ooze, rain-dish",0.9,45.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/72.png,1,1996,40,40,35,50,100,70
+73,Tentacruel,Agua,Veneno,"Agua, Veneno","clear-body, liquid-ooze, rain-dish",1.6,55.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/73.png,1,1996,80,70,65,80,120,100
+74,Geodude,Roca,Tierra,"Roca, Tierra","rock-head, sturdy, sand-veil",0.4,20.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/74.png,1,1996,40,80,100,30,30,20
+75,Graveler,Roca,Tierra,"Roca, Tierra","rock-head, sturdy, sand-veil",1.0,105.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/75.png,1,1996,55,95,115,45,45,35
+76,Golem,Roca,Tierra,"Roca, Tierra","rock-head, sturdy, sand-veil",1.4,300.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/76.png,1,1996,80,120,130,55,65,45
+77,Ponyta,Fuego,,Fuego,"run-away, flash-fire, flame-body",1.0,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/77.png,1,1996,50,85,55,65,65,90
+78,Rapidash,Fuego,,Fuego,"run-away, flash-fire, flame-body",1.7,95.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/78.png,1,1996,65,100,70,80,80,105
+79,Slowpoke,Agua,Psíquico,"Agua, Psíquico","oblivious, own-tempo, regenerator",1.2,36.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/79.png,1,1996,90,65,65,40,40,15
+80,Slowbro,Agua,Psíquico,"Agua, Psíquico","oblivious, own-tempo, regenerator",1.6,78.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png,1,1996,95,75,110,100,80,30
+81,Magnemite,Eléctrico,Acero,"Eléctrico, Acero","magnet-pull, sturdy, analytic",0.3,6.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png,1,1996,25,35,70,95,55,45
+82,Magneton,Eléctrico,Acero,"Eléctrico, Acero","magnet-pull, sturdy, analytic",1.0,60.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png,1,1996,50,60,95,120,70,70
+83,Farfetchd,Normal,Volador,"Normal, Volador","keen-eye, inner-focus, defiant",0.8,15.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png,1,1996,52,90,55,58,62,60
+84,Doduo,Normal,Volador,"Normal, Volador","run-away, early-bird, tangled-feet",1.4,39.2,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png,1,1996,35,85,45,35,35,75
+85,Dodrio,Normal,Volador,"Normal, Volador","run-away, early-bird, tangled-feet",1.8,85.2,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png,1,1996,60,110,70,60,60,110
+86,Seel,Agua,,Agua,"thick-fat, hydration, ice-body",1.1,90.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png,1,1996,65,45,55,45,70,45
+87,Dewgong,Agua,Hielo,"Agua, Hielo","thick-fat, hydration, ice-body",1.7,120.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png,1,1996,90,70,80,70,95,70
+88,Grimer,Veneno,,Veneno,"stench, sticky-hold, poison-touch",0.9,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png,1,1996,80,80,50,40,50,25
+89,Muk,Veneno,,Veneno,"stench, sticky-hold, poison-touch",1.2,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png,1,1996,105,105,75,65,100,50
+90,Shellder,Agua,,Agua,"shell-armor, skill-link, overcoat",0.3,4.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/90.png,1,1996,30,65,100,45,25,40
+91,Cloyster,Agua,Hielo,"Agua, Hielo","shell-armor, skill-link, overcoat",1.5,132.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/91.png,1,1996,50,95,180,85,45,70
+92,Gastly,Fantasma,Veneno,"Fantasma, Veneno",levitate,1.3,0.1,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png,1,1996,30,35,30,100,35,80
+93,Haunter,Fantasma,Veneno,"Fantasma, Veneno",levitate,1.6,0.1,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png,1,1996,45,50,45,115,55,95
+94,Gengar,Fantasma,Veneno,"Fantasma, Veneno",cursed-body,1.5,40.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png,1,1996,60,65,60,130,75,110
+95,Onix,Roca,Tierra,"Roca, Tierra","rock-head, sturdy, weak-armor",8.8,210.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/95.png,1,1996,35,45,160,30,45,70
+96,Drowzee,Psíquico,,Psíquico,"insomnia, forewarn, inner-focus",1.0,32.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/96.png,1,1996,60,48,45,43,90,42
+97,Hypno,Psíquico,,Psíquico,"insomnia, forewarn, inner-focus",1.6,75.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/97.png,1,1996,85,73,70,73,115,67
+98,Krabby,Agua,,Agua,"hyper-cutter, shell-armor, sheer-force",0.4,6.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/98.png,1,1996,30,105,90,25,25,50
+99,Kingler,Agua,,Agua,"hyper-cutter, shell-armor, sheer-force",1.3,60.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png,1,1996,55,130,115,50,50,75
+100,Voltorb,Eléctrico,,Eléctrico,"soundproof, static, aftermath",0.5,10.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/100.png,1,1996,40,30,50,55,55,100
+101,Electrode,Eléctrico,,Eléctrico,"soundproof, static, aftermath",1.2,66.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png,1,1996,60,50,70,80,80,150
+102,Exeggcute,Planta,Psíquico,"Planta, Psíquico","chlorophyll, harvest",0.4,2.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/102.png,1,1996,60,40,80,60,45,40
+103,Exeggutor,Planta,Psíquico,"Planta, Psíquico","chlorophyll, harvest",2.0,120.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/103.png,1,1996,95,95,85,125,75,55
+104,Cubone,Tierra,,Tierra,"rock-head, lightning-rod, battle-armor",0.4,6.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/104.png,1,1996,50,50,95,40,50,35
+105,Marowak,Tierra,,Tierra,"rock-head, lightning-rod, battle-armor",1.0,45.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png,1,1996,60,80,110,50,80,45
+106,Hitmonlee,Lucha,,Lucha,"limber, reckless, unburden",1.5,49.8,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/106.png,1,1996,50,120,53,35,110,87
+107,Hitmonchan,Lucha,,Lucha,"keen-eye, iron-fist, inner-focus",1.4,50.2,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png,1,1996,50,105,79,35,110,76
+108,Lickitung,Normal,,Normal,"own-tempo, oblivious, cloud-nine",1.2,65.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/108.png,1,1996,90,55,75,60,75,30
+109,Koffing,Veneno,,Veneno,"levitate, neutralizing-gas, stench",0.6,1.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png,1,1996,40,65,95,60,45,35
+110,Weezing,Veneno,,Veneno,"levitate, neutralizing-gas, stench",1.2,9.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/110.png,1,1996,65,90,120,85,70,60
+111,Rhyhorn,Tierra,Roca,"Tierra, Roca","lightning-rod, rock-head, reckless",1.0,115.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/111.png,1,1996,80,85,95,30,30,25
+112,Rhydon,Tierra,Roca,"Tierra, Roca","lightning-rod, rock-head, reckless",1.9,120.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/112.png,1,1996,105,130,120,45,45,40
+113,Chansey,Normal,,Normal,"natural-cure, serene-grace, healer",1.1,34.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/113.png,1,1996,250,5,5,35,105,50
+114,Tangela,Planta,,Planta,"chlorophyll, leaf-guard, regenerator",1.0,35.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/114.png,1,1996,65,55,115,100,40,60
+115,Kangaskhan,Normal,,Normal,"early-bird, scrappy, inner-focus",2.2,80.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/115.png,1,1996,105,95,80,40,80,90
+116,Horsea,Agua,,Agua,"swift-swim, sniper, damp",0.4,8.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/116.png,1,1996,30,40,70,70,25,60
+117,Seadra,Agua,,Agua,"poison-point, sniper, damp",1.2,25.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/117.png,1,1996,55,65,95,95,45,85
+118,Goldeen,Agua,,Agua,"swift-swim, water-veil, lightning-rod",0.6,15.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/118.png,1,1996,45,67,60,35,50,63
+119,Seaking,Agua,,Agua,"swift-swim, water-veil, lightning-rod",1.3,39.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/119.png,1,1996,80,92,65,65,80,68
+120,Staryu,Agua,,Agua,"illuminate, natural-cure, analytic",0.8,34.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png,1,1996,30,45,55,70,55,85
+121,Starmie,Agua,Psíquico,"Agua, Psíquico","illuminate, natural-cure, analytic",1.1,80.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/121.png,1,1996,60,75,85,100,85,115
+122,Mr Mime,Psíquico,Hada,"Psíquico, Hada","soundproof, filter, technician",1.3,54.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png,1,1996,40,45,65,100,120,90
+123,Scyther,Bicho,Volador,"Bicho, Volador","swarm, technician, steadfast",1.5,56.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png,1,1996,70,110,80,55,80,105
+124,Jynx,Hielo,Psíquico,"Hielo, Psíquico","oblivious, forewarn, dry-skin",1.4,40.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png,1,1996,65,50,35,115,95,95
+125,Electabuzz,Eléctrico,,Eléctrico,"static, vital-spirit",1.1,30.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png,1,1996,65,83,57,95,85,105
+126,Magmar,Fuego,,Fuego,"flame-body, vital-spirit",1.3,44.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/126.png,1,1996,65,95,57,100,85,93
+127,Pinsir,Bicho,,Bicho,"hyper-cutter, mold-breaker, moxie",1.5,55.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/127.png,1,1996,65,125,100,55,70,85
+128,Tauros,Normal,,Normal,"intimidate, anger-point, sheer-force",1.4,88.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/128.png,1,1996,75,100,95,40,70,110
+129,Magikarp,Agua,,Agua,"swift-swim, rattled",0.9,10.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/129.png,1,1996,20,10,55,15,20,80
+130,Gyarados,Agua,Volador,"Agua, Volador","intimidate, moxie",6.5,235.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png,1,1996,95,125,79,60,100,81
+131,Lapras,Agua,Hielo,"Agua, Hielo","water-absorb, shell-armor, hydration",2.5,220.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png,1,1996,130,85,80,85,95,60
+132,Ditto,Normal,,Normal,"limber, imposter",0.3,4.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png,1,1996,48,48,48,48,48,48
+133,Eevee,Normal,,Normal,"run-away, adaptability, anticipation",0.3,6.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png,1,1996,55,55,50,45,65,55
+134,Vaporeon,Agua,,Agua,"water-absorb, hydration",1.0,29.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png,1,1996,130,65,60,110,95,65
+135,Jolteon,Eléctrico,,Eléctrico,"volt-absorb, quick-feet",0.8,24.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png,1,1996,65,65,60,110,95,130
+136,Flareon,Fuego,,Fuego,"flash-fire, guts",0.9,25.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png,1,1996,65,130,60,95,110,65
+137,Porygon,Normal,,Normal,"trace, download, analytic",0.8,36.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png,1,1996,65,60,70,85,75,40
+138,Omanyte,Roca,Agua,"Roca, Agua","swift-swim, shell-armor, weak-armor",0.4,7.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/138.png,1,1996,35,40,100,90,55,35
+139,Omastar,Roca,Agua,"Roca, Agua","swift-swim, shell-armor, weak-armor",1.0,35.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png,1,1996,70,60,125,115,70,55
+140,Kabuto,Roca,Agua,"Roca, Agua","swift-swim, battle-armor, weak-armor",0.5,11.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/140.png,1,1996,30,80,90,55,45,55
+141,Kabutops,Roca,Agua,"Roca, Agua","swift-swim, battle-armor, weak-armor",1.3,40.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/141.png,1,1996,60,115,105,65,70,80
+142,Aerodactyl,Roca,Volador,"Roca, Volador","rock-head, pressure, unnerve",1.8,59.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png,1,1996,80,105,65,60,75,130
+143,Snorlax,Normal,,Normal,"immunity, thick-fat, gluttony",2.1,460.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png,1,1996,160,110,65,65,110,30
+144,Articuno,Hielo,Volador,"Hielo, Volador","pressure, snow-cloak",1.7,55.4,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png,1,1996,90,85,100,95,125,85
+145,Zapdos,Eléctrico,Volador,"Eléctrico, Volador","pressure, static",1.6,52.6,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png,1,1996,90,90,85,125,90,100
+146,Moltres,Fuego,Volador,"Fuego, Volador","pressure, flame-body",2.0,60.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png,1,1996,90,100,90,125,85,90
+147,Dratini,Dragón,,Dragón,"shed-skin, marvel-scale",1.8,3.3,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/147.png,1,1996,41,64,45,50,50,50
+148,Dragonair,Dragón,,Dragón,"shed-skin, marvel-scale",4.0,16.5,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/148.png,1,1996,61,84,65,70,70,70
+149,Dragonite,Dragón,Volador,"Dragón, Volador","inner-focus, multiscale",2.2,210.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png,1,1996,91,134,95,100,100,80
+150,Mewtwo,Psíquico,,Psíquico,"pressure, unnerve",2.0,122.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png,1,1996,106,110,90,154,90,130
+151,Mew,Psíquico,,Psíquico,synchronize,0.4,4.0,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png,1,1996,100,100,100,100,100,100
+
