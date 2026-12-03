@@ -107,15 +107,15 @@ tabs=st.tabs(["🏠 Explorar Pokémon","📊 Gráficos","🗂️ Datos"])
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
     if selected_pokemon is not None:
-        st.subheader(f"Ficha de {selected_pokemon["Nombre"]}")
+        st.subheader(f'Ficha de {selected_pokemon["Nombre"]}')
         ficha,datos_ficha=st.columns([1,2])
         with ficha:
             if str(selected_pokemon["Imagen"]).startswith("https://"):
                 st.image(selected_pokemon["Imagen"],use_container_width=True)
         with datos_ficha:
-            st.write(f"**Tipos:** {selected_pokemon["Tipos"]}")
-            st.write(f"**Ataque:** {selected_pokemon["Ataque"]:.0f} · **Defensa:** {selected_pokemon["Defensa"]:.0f} · **Velocidad:** {selected_pokemon["Velocidad"]:.0f}")
-            st.write(f"**Total de estadísticas:** {selected_pokemon["Total"]:.0f}")
+            st.write(f'**Tipos:** {selected_pokemon["Tipos"]}')
+            st.write(f'**Ataque:** {selected_pokemon["Ataque"]:.0f} · **Defensa:** {selected_pokemon["Defensa"]:.0f} · **Velocidad:** {selected_pokemon["Velocidad"]:.0f}')
+            st.write(f'**Total de estadísticas:** {selected_pokemon["Total"]:.0f}')
         st.caption("Esta ficha muestra información individual y no modifica los gráficos generales.")
     if selected_type!="Todos los tipos":
         details=get_type_details(selected_type)
