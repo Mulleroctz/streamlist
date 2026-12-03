@@ -39,9 +39,12 @@ def get_type_details(type_name):
     return type_details(type_name)
 
 with st.sidebar:
-    st.header("🔎 Explora los Pokémon")
-    st.write("Este dashboard analiza los primeros **151 Pokémon** de la Pokédex.")
-    st.caption("Usa los dos filtros de abajo. Si no eliges nada, verás a todos los Pokémon.")
+    st.header("🔎 Análisis de Pokémon")
+    st.write("Explora los primeros **151 Pokémon** usando datos obtenidos desde PokéAPI.")
+    if st.button("🔄 Recargar datos desde PokéAPI",use_container_width=True):
+        get_pokemon.clear()
+        get_type_details.clear()
+        st.rerun()
     n=151
 try:
     with st.spinner("Obteniendo datos oficiales de PokéAPI…"):
@@ -64,23 +67,26 @@ all_types=sorted(set(raw["Tipo principal"]) | (set(raw["Tipo secundario"])-{""})
 max_weight=max(1,int(raw["Peso (kg)"].max())+1)
 with st.sidebar:
     st.divider()
-    st.subheader("Elige qué quieres ver")
+    st.subheader("Filtros del análisis")
     selected_type=st.selectbox(
-        "Tipo que quieres analizar",
+        "Tipo principal",
         ["Todos los tipos",*all_types],
-        help="El tipo elegido cambia los resultados y los gráficos. “Todos los tipos” analiza los 151 Pokémon."
+        help="Cambia las métricas, la tabla y los gráficos para analizar ese tipo."
     )
     selected_types=[] if selected_type=="Todos los tipos" else [selected_type]
-    pokemon_options=["Ningún Pokémon seleccionado",*sorted(raw["Nombre"].tolist())]
-    selected_name=st.selectbox(
-        "Consultar la ficha de un Pokémon",
-        pokemon_options,
-        help="Escribe dentro de la lista para encontrarlo. Esta ficha no cambia los gráficos generales."
+    min_attack=st.slider(
+        "Ataque mínimo",
+        min_value=0,max_value=200,value=0,step=5,
+        help="Muestra Pokémon cuyo ataque base es igual o mayor al valor elegido."
     )
-    st.caption("El tipo cambia el análisis. Elegir un Pokémon solo muestra su ficha con datos individuales.")
-    atk=0
+    only_dual=st.checkbox(
+        "Solo Pokémon con dos tipos",
+        help="Conserva únicamente los Pokémon que tienen tipo principal y secundario."
+    )
+    st.caption("Estos filtros se aplican al conjunto analizado: indicadores, tabla y gráficos cambian juntos.")
+    atk=min_attack
     speed=0
-    dual=False
+    dual=only_dual
     weight=max_weight
     sort="ID"
     descending=False
@@ -97,26 +103,14 @@ with st.sidebar:
 df=filter_data(raw,selected_types,"",atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
 df=df.sort_values(sort,ascending=not descending,na_position="last")
-selected_pokemon=None if selected_name=="Ningún Pokémon seleccionado" else raw.loc[raw["Nombre"]==selected_name].iloc[0]
 st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibles con tus filtros · Informe: {report_date.strftime('%d/%m/%Y')} · IDs 1–{n}")
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
-tabs=st.tabs(["🏠 Explorar Pokémon","📊 Gráficos","🗂️ Datos"])
+tabs=st.tabs(["🏠 Explorar Pokémon","📊 Análisis y gráficos","⚔️ Comparar Pokémon","🗂️ Datos"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
-    if selected_pokemon is not None:
-        st.subheader(f'Ficha de {selected_pokemon["Nombre"]}')
-        ficha,datos_ficha=st.columns([1,2])
-        with ficha:
-            if str(selected_pokemon["Imagen"]).startswith("https://"):
-                st.image(selected_pokemon["Imagen"],use_container_width=True)
-        with datos_ficha:
-            st.write(f'**Tipos:** {selected_pokemon["Tipos"]}')
-            st.write(f'**Ataque:** {selected_pokemon["Ataque"]:.0f} · **Defensa:** {selected_pokemon["Defensa"]:.0f} · **Velocidad:** {selected_pokemon["Velocidad"]:.0f}')
-            st.write(f'**Total de estadísticas:** {selected_pokemon["Total"]:.0f}')
-        st.caption("Esta ficha muestra información individual y no modifica los gráficos generales.")
     if selected_type!="Todos los tipos":
         details=get_type_details(selected_type)
         if details:
@@ -166,7 +160,40 @@ with tabs[1]:
         st.caption("Estos tres gráficos muestran: cuántos Pokémon hay de cada tipo, cómo se reparte el ataque y qué proporción representa cada tipo.")
 
 with tabs[2]:
-    st.subheader("Control de calidad, tabla y descarga")
+    st.subheader("Comparación entre Pokémon")
+    st.write("Elige entre dos y cuatro Pokémon del conjunto filtrado. El gráfico compara sus seis estadísticas base.")
+    available_names=df["Nombre"].tolist()
+    default_names=available_names[:2] if len(available_names)>=2 else available_names
+    chosen_names=st.multiselect(
+        "Pokémon que quieres comparar",
+        available_names,
+        default=default_names,
+        max_selections=4,
+        help="Selecciona al menos dos Pokémon para ver sus estadísticas lado a lado."
+    )
+    winner_stat=st.selectbox(
+        "Estadística para identificar al valor más alto",
+        STATS,
+        index=1,
+        help="El resultado se calcula solo con los Pokémon que seleccionaste."
+    )
+    if len(chosen_names)<2:
+        st.info("Selecciona al menos dos Pokémon para crear la comparación.")
+    else:
+        chosen=df[df["Nombre"].isin(chosen_names)]
+        melted=chosen.melt(id_vars="Nombre",value_vars=STATS,var_name="Estadística",value_name="Puntos")
+        st.plotly_chart(
+            px.bar(melted,x="Estadística",y="Puntos",color="Nombre",barmode="group",
+                   title="Comparación de estadísticas base",template="plotly_dark",
+                   labels={"Puntos":"Puntos base"}),
+            use_container_width=True
+        )
+        best=chosen.nlargest(1,winner_stat).iloc[0]
+        st.success(f"Mayor {winner_stat.lower()}: {best['Nombre']} ({best[winner_stat]:.0f} puntos base).")
+        st.dataframe(chosen[["Nombre","Tipos",*STATS,"Total"]],hide_index=True,use_container_width=True)
+
+with tabs[3]:
+    st.subheader("Datos, calidad y descarga")
     st.write("Aquí puedes revisar los datos que usan los gráficos.")
     st.dataframe(
         df[["Imagen","ID","Nombre","Tipos","Ataque","Defensa","Velocidad","Total"]],
