@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from data_utils import load,clean,filter_data,findings,STATS
+from data_utils import load,clean,filter_data,findings,type_details,STATS
 
 st.set_page_config(page_title="PokéLab | Análisis",page_icon="⚡",layout="wide",initial_sidebar_state="expanded")
 st.markdown("""<style>
@@ -34,6 +34,10 @@ st.info("**Cómo usar este dashboard:** 1. Elige cuántos Pokémon quieres carga
 @st.cache_data(ttl=86400,show_spinner=False)
 def get_pokemon(count):
     return load(count)
+
+@st.cache_data(ttl=86400,show_spinner=False)
+def get_type_details(type_name):
+    return type_details(type_name)
 
 with st.sidebar:
     st.header("🔎 Explora los Pokémon")
@@ -95,6 +99,11 @@ with st.sidebar:
 df=filter_data(raw,selected_types,search,atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
 df=df.sort_values(sort,ascending=not descending,na_position="last")
+
+if df.empty and selected_type!="Todos los tipos" and selected_name!="Todos los Pokémon":
+    actual_types=raw.loc[raw["Nombre"]==selected_name,"Tipos"].iloc[0]
+    st.warning(f"**{selected_name}** es de tipo **{actual_types}**, no de tipo **{selected_type}**. Por eso no hay resultados: los dos filtros se aplican al mismo tiempo.")
+    st.info("Prueba dejar el tipo en “Todos los tipos” para ver ese Pokémon, o deja “Todos los Pokémon” para explorar el tipo seleccionado.")
 st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibles con tus filtros · Informe: {report_date.strftime('%d/%m/%Y')} · IDs 1–{n}")
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
@@ -103,6 +112,16 @@ tabs=st.tabs(["🏠 Explorar Pokémon","📊 Gráficos","🗂️ Datos"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
+    if selected_type!="Todos los tipos":
+        details=get_type_details(selected_type)
+        if details:
+            st.subheader(f"Información del tipo {selected_type}")
+            a,b,c=st.columns(3)
+            a.info("**Sus ataques son fuertes contra:**\n\n"+(", ".join(details["fuerte_contra"]) if details["fuerte_contra"] else "No disponible"))
+            b.warning("**Recibe más daño de:**\n\n"+(", ".join(details["debil_contra"]) if details["debil_contra"] else "No disponible"))
+            c.success("**Resiste ataques de:**\n\n"+(", ".join(details["resiste"]) if details["resiste"] else "No disponible"))
+            st.caption("Información obtenida de las relaciones de tipos de PokéAPI. Un Pokémon con dos tipos puede tener resultados distintos.")
+
     st.markdown('<div class="question">¿Qué Pokémon quedan cuando combinas varios filtros?</div>',unsafe_allow_html=True)
     if df.empty:st.warning("No hay Pokémon con estos criterios. Modifica los filtros.")
     else:
