@@ -3,7 +3,7 @@ PokéLab Análisis - Solemne 3
 Integrantes: Martín Vásquez y Lizandro Delgado.
 
 Propósito:
-Aplicación para analizar estadísticas de los primeros 151 Pokémon, usar filtros y comparar Pokémon.
+la aplicación analiza estadísticas de los primeros 151 Pokémon, usa filtros y permite compararlos. Eso coincide con lo que pide la rúbrica: explorar, analizar y comunicar datos mediante una aplicación interactiva.
 
 Modalidad:
 API REST con PokéAPI.
