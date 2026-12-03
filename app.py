@@ -130,22 +130,17 @@ with tabs[1]:
         counts=df["Tipo principal"].value_counts().rename_axis("Tipo").reset_index(name="Cantidad")
         st.plotly_chart(px.bar(counts,x="Tipo",y="Cantidad",color="Tipo",title="Frecuencia por tipo principal",labels={"Cantidad":"Cantidad de Pokémon"},template="plotly_dark"),use_container_width=True)
         st.markdown('<div class="question">Pregunta 2: ¿Cómo se distribuye el ataque en esta muestra?</div>',unsafe_allow_html=True)
-        nbins=st.slider("Intervalos del histograma",5,30,12)
+        nbins=12
         fig=px.histogram(df,x="Ataque",nbins=nbins,title="Distribución de ataque base",template="plotly_dark")
         fig.update_layout(xaxis_title="Ataque (puntos base)",yaxis_title="Número de Pokémon")
         st.plotly_chart(fig,use_container_width=True)
         st.markdown('<div class="question">Pregunta 3: ¿Cómo se reparten los tipos principales?</div>',unsafe_allow_html=True)
         st.plotly_chart(px.pie(counts,names="Tipo",values="Cantidad",hole=.52,title="Proporción de tipos principales",template="plotly_dark"),use_container_width=True)
-        st.markdown('<div class="question">Pregunta 4: ¿Cuántos Pokémon pertenecen a cada año de debut generacional?</div>',unsafe_allow_html=True)
-        generation_counts=df.groupby(["Generación","Año debut generación"],as_index=False).size().rename(columns={"size":"Pokémon"})
-        st.plotly_chart(px.bar(generation_counts,x="Año debut generación",y="Pokémon",color="Generación",
-            title="Pokémon por año de debut de su generación",template="plotly_dark"),use_container_width=True)
-        st.caption("Estos años son hitos de debut de generaciones en videojuegos, no fechas particulares de cada Pokémon.")
-        st.subheader(f"Clasificación: los {top_n} por {main_stat.lower()}")
-        ranking=df.nlargest(top_n,main_stat)
-        st.plotly_chart(px.bar(ranking,x=main_stat,y="Nombre",orientation="h",color=main_stat,
-            title=f"Los {top_n} Pokémon con mayor {main_stat}",template="plotly_dark").update_layout(yaxis={"categoryorder":"total ascending"}),use_container_width=True)
-        if show_average:st.metric(f"Promedio de {main_stat}",f"{df[main_stat].mean():.1f} puntos base")
+        st.subheader("Top 10 Pokémon con mayor ataque")
+        ranking=df.nlargest(10,"Ataque")
+        st.plotly_chart(px.bar(ranking,x="Ataque",y="Nombre",orientation="h",color="Ataque",
+            title="Los 10 Pokémon con mayor ataque",template="plotly_dark").update_layout(yaxis={"categoryorder":"total ascending"}),use_container_width=True)
+        st.metric("Ataque promedio de los Pokémon mostrados",f"{df['Ataque'].mean():.1f} puntos base")
         st.subheader("Hallazgos automáticos basados en tus filtros")
         for result in findings(df):st.write("• "+result)
 
@@ -172,13 +167,12 @@ with tabs[2]:
         st.dataframe(chosen[["Nombre","Tipos",*STATS,"Total"]],hide_index=True,use_container_width=True)
 
 with tabs[3]:
-    st.subheader("Relaciones y variabilidad")
+    st.subheader("Relación entre ataque y velocidad")
     if df.empty:st.info("Selecciona filtros menos restrictivos.")
     else:
-        st.markdown('<div class="question">Pregunta 4: ¿El ataque y la velocidad se relacionan?</div>',unsafe_allow_html=True)
-        a,b=st.columns(2)
-        with a:x=st.selectbox("Variable horizontal",STATS,index=1)
-        with b:y=st.selectbox("Variable vertical",STATS,index=5)
+        st.markdown('<div class="question">¿Los Pokémon con mayor ataque también suelen tener mayor velocidad?</div>',unsafe_allow_html=True)
+        x="Ataque"
+        y="Velocidad"
         st.plotly_chart(px.scatter(df,x=x,y=y,color="Tipo principal",hover_name="Nombre",size="Total",size_max=19,title=f"Relación descriptiva: {x} y {y}",template="plotly_dark"),use_container_width=True)
         if len(df)>2 and x!=y:
             corr=df[[x,y]].corr().iloc[0,1]
@@ -210,46 +204,48 @@ with tabs[4]:
     with st.expander("¿Qué limpieza se hizo?"):
         st.write("Pandas convierte las estadísticas a números, comprueba valores ausentes, elimina IDs duplicados y calcula el total sumando las seis estadísticas base. Si una estadística está ausente, no se calcula un total engañoso.")
 
-    st.subheader("📚 Diccionario de variables: nombre, tipo y significado")
-    dictionary = {
-        "ID": ("Entero", "Identificador numérico del Pokémon en PokéAPI", "PokéAPI"),
-        "Nombre": ("Texto", "Nombre de la especie Pokémon", "PokéAPI"),
-        "Generación": ("Categoría numérica", "Generación a la que pertenece según su ID en la Pokédex Nacional", "Derivado del ID"),
-        "Año debut generación": ("Año", "Año de lanzamiento inicial de los videojuegos de esa generación; no es fecha individual del Pokémon", "Tabla histórica de referencia"),
-        "Tipo principal": ("Categoría", "Primer tipo registrado para el Pokémon", "PokéAPI"),
-        "Tipo secundario": ("Categoría", "Segundo tipo, si existe", "PokéAPI"),
-        "Tipos": ("Texto", "Lista de tipos en un solo campo", "Derivado de PokéAPI"),
-        "Habilidades": ("Texto", "Habilidades registradas, separadas por coma", "PokéAPI"),
-        "PS": ("Número", "Puntos de salud base", "PokéAPI"),
-        "Ataque": ("Número", "Estadística de ataque físico base", "PokéAPI"),
-        "Defensa": ("Número", "Estadística de defensa física base", "PokéAPI"),
-        "Ataque especial": ("Número", "Estadística de ataque especial base", "PokéAPI"),
-        "Defensa especial": ("Número", "Estadística de defensa especial base", "PokéAPI"),
-        "Velocidad": ("Número", "Estadística de velocidad base", "PokéAPI"),
-        "Total": ("Número calculado", "Suma de las seis estadísticas base; requiere que estén todas presentes", "Calculado con pandas"),
-        "Altura (m)": ("Decimal", "Altura informada por PokéAPI, convertida de decímetros a metros", "PokéAPI + conversión"),
-        "Peso (kg)": ("Decimal", "Peso informado por PokéAPI, convertido de hectogramos a kilogramos", "PokéAPI + conversión"),
-        "Imagen": ("URL", "Dirección de la ilustración oficial, si está disponible", "PokéAPI"),
-    }
-    dictionary_df = pd.DataFrame([
-        {"Variable": name, "Tipo conceptual": info[0], "Qué significa": info[1], "Origen": info[2]}
-        for name, info in dictionary.items()
-    ])
-    st.dataframe(dictionary_df, hide_index=True, use_container_width=True)
-    selected_variable = st.selectbox("Explorar una variable y sus valores reales", list(dictionary))
-    st.info(f"**{selected_variable}** · {dictionary[selected_variable][1]} · Origen: {dictionary[selected_variable][2]}")
-    if selected_variable in raw.columns:
-        st.write("**Ejemplos obtenidos de los registros cargados:**")
-        examples = raw[selected_variable].dropna().astype(str).drop_duplicates().head(12)
-        st.write(", ".join(examples.tolist()) if len(examples) else "No hay valores disponibles")
-        st.metric("Valores distintos en la muestra", int(raw[selected_variable].nunique(dropna=True)))
-        st.metric("Valores faltantes en la muestra", int(raw[selected_variable].isna().sum()))
-    st.download_button(
-        "⬇️ Descargar diccionario de variables",
-        dictionary_df.to_csv(index=False).encode("utf-8-sig"),
-        file_name="diccionario_variables_pokemon.csv", mime="text/csv"
-    )
-    st.caption("Diferencia importante: las variables de la API son datos observados; Total, Generación y el año son valores derivados o enriquecidos.")
+    with st.expander("Ver explicación de las variables (solo si la profesora lo solicita)"):
+        st.subheader("📚 Diccionario de variables: nombre, tipo y significado")
+        dictionary = {
+            "ID": ("Entero", "Identificador numérico del Pokémon en PokéAPI", "PokéAPI"),
+            "Nombre": ("Texto", "Nombre de la especie Pokémon", "PokéAPI"),
+            "Generación": ("Categoría numérica", "Generación a la que pertenece según su ID en la Pokédex Nacional", "Derivado del ID"),
+            "Año debut generación": ("Año", "Año de lanzamiento inicial de los videojuegos de esa generación; no es fecha individual del Pokémon", "Tabla histórica de referencia"),
+            "Tipo principal": ("Categoría", "Primer tipo registrado para el Pokémon", "PokéAPI"),
+            "Tipo secundario": ("Categoría", "Segundo tipo, si existe", "PokéAPI"),
+            "Tipos": ("Texto", "Lista de tipos en un solo campo", "Derivado de PokéAPI"),
+            "Habilidades": ("Texto", "Habilidades registradas, separadas por coma", "PokéAPI"),
+            "PS": ("Número", "Puntos de salud base", "PokéAPI"),
+            "Ataque": ("Número", "Estadística de ataque físico base", "PokéAPI"),
+            "Defensa": ("Número", "Estadística de defensa física base", "PokéAPI"),
+            "Ataque especial": ("Número", "Estadística de ataque especial base", "PokéAPI"),
+            "Defensa especial": ("Número", "Estadística de defensa especial base", "PokéAPI"),
+            "Velocidad": ("Número", "Estadística de velocidad base", "PokéAPI"),
+            "Total": ("Número calculado", "Suma de las seis estadísticas base; requiere que estén todas presentes", "Calculado con pandas"),
+            "Altura (m)": ("Decimal", "Altura informada por PokéAPI, convertida de decímetros a metros", "PokéAPI + conversión"),
+            "Peso (kg)": ("Decimal", "Peso informado por PokéAPI, convertido de hectogramos a kilogramos", "PokéAPI + conversión"),
+            "Imagen": ("URL", "Dirección de la ilustración oficial, si está disponible", "PokéAPI"),
+        }
+        dictionary_df = pd.DataFrame([
+            {"Variable": name, "Tipo conceptual": info[0], "Qué significa": info[1], "Origen": info[2]}
+            for name, info in dictionary.items()
+        ])
+        st.dataframe(dictionary_df, hide_index=True, use_container_width=True)
+        selected_variable = st.selectbox("Explorar una variable y sus valores reales", list(dictionary))
+        st.info(f"**{selected_variable}** · {dictionary[selected_variable][1]} · Origen: {dictionary[selected_variable][2]}")
+        if selected_variable in raw.columns:
+            st.write("**Ejemplos obtenidos de los registros cargados:**")
+            examples = raw[selected_variable].dropna().astype(str).drop_duplicates().head(12)
+            st.write(", ".join(examples.tolist()) if len(examples) else "No hay valores disponibles")
+            st.metric("Valores distintos en la muestra", int(raw[selected_variable].nunique(dropna=True)))
+            st.metric("Valores faltantes en la muestra", int(raw[selected_variable].isna().sum()))
+        st.download_button(
+            "⬇️ Descargar diccionario de variables",
+            dictionary_df.to_csv(index=False).encode("utf-8-sig"),
+            file_name="diccionario_variables_pokemon.csv", mime="text/csv"
+        )
+        st.caption("Diferencia importante: las variables de la API son datos observados; Total, Generación y el año son valores derivados o enriquecidos.")
+
 
 st.divider()
 st.caption("PokéLab Análisis · Solemne 3 · Martín Vásquez y Lizandro Delgado · Fuente: PokéAPI")
