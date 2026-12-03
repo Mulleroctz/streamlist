@@ -21,6 +21,9 @@ st.markdown("""<style>
 [data-testid="stMetric"]{background:linear-gradient(135deg,#1d2a46,#17243b);border:1px solid #5576a1;border-radius:18px;padding:17px}
 [data-testid="stMetricLabel"] p{color:#dbeaff!important;font-weight:700}
 [data-testid="stMetricValue"]{color:#ffffff!important}
+main [data-testid="stWidgetLabel"] p,main [data-testid="stWidgetLabel"] label,main [data-testid="stWidgetLabel"]{color:#f7fbff!important;font-weight:650!important}
+main [data-testid="stExpander"] summary p{color:#f7fbff!important;font-weight:650!important}
+main [data-testid="stSelectbox"] label p,main [data-testid="stMultiSelect"] label p,main [data-testid="stNumberInput"] label p{color:#f7fbff!important}
 [data-testid="stTabs"] button{font-size:1rem;color:#eef6ff!important;font-weight:650}
 .hero{padding:28px 34px;border-radius:24px;background:linear-gradient(115deg,#5b3678,#263e81 55%,#106378);border:1px solid #8fa9e1;margin-bottom:18px}
 .hero h1{color:#fff;font-size:2.65rem;letter-spacing:-.055em;margin:0}
@@ -126,6 +129,8 @@ tabs=st.tabs(["🏠 Explorar Pokémon","📊 Análisis y gráficos","⚔️ Comp
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
+    catalog_type="Todos los tipos" if selected_type=="Todos los tipos" else f"Tipo seleccionado: {selected_type}"
+    st.caption(f"Catálogo actual: {catalog_type} · {len(df)} Pokémon visibles.")
     if selected_type!="Todos los tipos":
         details=get_type_details(selected_type)
         if details:
@@ -163,31 +168,34 @@ with tabs[1]:
     if df.empty:
         st.info("No hay registros que cumplan los filtros seleccionados.")
     else:
-        st.markdown('<div class="question">¿Qué Pokémon presentan el mayor total de estadísticas base dentro del conjunto analizado?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">Pregunta 1: ¿Qué Pokémon tienen la suma más alta de sus seis estadísticas?</div>',unsafe_allow_html=True)
         ranking=df.nlargest(10,"Total").sort_values("Total")
         fig_rank=px.bar(
             ranking,x="Total",y="Nombre",orientation="h",color="Tipo principal",
-            title="Diez Pokémon con mayor total de estadísticas base",
-            labels={"Total":"Total de puntos base","Nombre":"Pokémon"},
+            title="Diez Pokémon con mayor suma de estadísticas",
+            labels={"Total":"Suma de puntos base","Nombre":"Pokémon"},
             template="plotly_dark"
         )
         st.plotly_chart(fig_rank,use_container_width=True)
+        st.caption("El total suma PS (puntos de salud), ataque, defensa, ataque especial, defensa especial y velocidad. Los puntos base son valores definidos en los videojuegos; no representan daño final de combate.")
 
-        st.markdown('<div class="question">¿Cómo se distribuye el ataque base de los Pokémon seleccionados?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">Pregunta 2: ¿En qué nivel de ataque se concentran más Pokémon?</div>',unsafe_allow_html=True)
         fig_hist=px.histogram(
             df,x="Ataque",nbins=12,color="Tipo principal",
             title="Distribución del ataque base",template="plotly_dark",
             labels={"Ataque":"Ataque base","count":"Cantidad de Pokémon"}
         )
         st.plotly_chart(fig_hist,use_container_width=True)
+        st.caption("Ataque base es el valor inicial de ataque definido para cada Pokémon en los videojuegos.")
 
-        st.markdown('<div class="question">¿Existe una relación visible entre ataque y velocidad?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">Pregunta 3: ¿Los Pokémon con más ataque también suelen tener más velocidad?</div>',unsafe_allow_html=True)
         fig_scatter=px.scatter(
             df,x="Ataque",y="Velocidad",color="Tipo principal",hover_name="Nombre",
             size="Total",size_max=18,title="Relación entre ataque y velocidad",
             template="plotly_dark",labels={"Ataque":"Ataque base","Velocidad":"Velocidad base"}
         )
         st.plotly_chart(fig_scatter,use_container_width=True)
+        st.caption("Cada punto representa un Pokémon. El gráfico permite observar una relación, pero no demuestra que una estadística cause la otra.")
 
         st.subheader("Resultados destacados")
         for result in findings(df):
@@ -197,6 +205,7 @@ with tabs[1]:
 with tabs[2]:
     st.subheader("Comparación entre Pokémon")
     st.write("Seleccione entre dos y cuatro Pokémon del conjunto filtrado para comparar sus seis estadísticas base.")
+    st.caption("PS significa puntos de salud. Las demás estadísticas representan ataque, defensa y velocidad, entre otras.")
     available_names=df["Nombre"].tolist()
     default_names=available_names[:2] if len(available_names)>=2 else available_names
     chosen_names=st.multiselect(
