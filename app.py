@@ -29,6 +29,7 @@ st.markdown("""<style>
 
 st.markdown('<div class="hero"><h1>⚡ PokéLab <span style="color:#99f2ff">Análisis</span></h1><p>Una Pokédex interactiva para investigar estadísticas, tipos y diferencias entre Pokémon · Martín Vásquez & Lizandro Delgado</p></div>',unsafe_allow_html=True)
 st.caption("Fuente: [PokéAPI](https://pokeapi.co/) · [Documentación oficial](https://pokeapi.co/docs/v2). Los indicadores corresponden a estadísticas base de los videojuegos, no al daño de combate.")
+st.markdown('<div class="question"><strong>Propósito del análisis.</strong> Explorar las estadísticas base de los primeros 151 Pokémon para identificar la distribución de sus tipos, analizar el ataque y comparar atributos entre Pokémon seleccionados.</div>',unsafe_allow_html=True)
 
 @st.cache_data(ttl=86400,show_spinner=False)
 def get_pokemon(count):
@@ -39,9 +40,10 @@ def get_type_details(type_name):
     return type_details(type_name)
 
 with st.sidebar:
-    st.header("🔎 Análisis de Pokémon")
-    st.write("Explora los primeros **151 Pokémon** usando datos obtenidos desde PokéAPI.")
-    if st.button("🔄 Recargar datos desde PokéAPI",use_container_width=True):
+    st.header("🔎 Fuente y muestra")
+    st.write("Muestra: primeros **151 Pokémon** de la Pokédex Nacional.")
+    st.caption("Fuente de datos: PokéAPI. La actualización consulta nuevamente la API y renueva los datos almacenados en caché.")
+    if st.button("🔄 Actualizar datos desde PokéAPI",use_container_width=True):
         get_pokemon.clear()
         get_type_details.clear()
         st.rerun()
@@ -71,19 +73,19 @@ with st.sidebar:
     selected_type=st.selectbox(
         "Tipo principal",
         ["Todos los tipos",*all_types],
-        help="Cambia las métricas, la tabla y los gráficos para analizar ese tipo."
+        help="Restringe el análisis a los Pokémon cuyo tipo principal coincide con la selección."
     )
     selected_types=[] if selected_type=="Todos los tipos" else [selected_type]
     min_attack=st.slider(
-        "Ataque mínimo",
+        "Ataque base mínimo",
         min_value=0,max_value=200,value=0,step=5,
-        help="Muestra Pokémon cuyo ataque base es igual o mayor al valor elegido."
+        help="Permite analizar solo Pokémon con un nivel de ataque base igual o superior al valor indicado."
     )
     only_dual=st.checkbox(
         "Solo Pokémon con dos tipos",
-        help="Conserva únicamente los Pokémon que tienen tipo principal y secundario."
+        help="Conserva únicamente los registros con tipo principal y tipo secundario."
     )
-    st.caption("Estos filtros se aplican al conjunto analizado: indicadores, tabla y gráficos cambian juntos.")
+    st.caption("Las selecciones actualizan coherentemente la tabla, los indicadores y las visualizaciones.")
     atk=min_attack
     speed=0
     dual=only_dual
@@ -144,35 +146,38 @@ with tabs[0]:
                         st.write(f"💨 Velocidad: **{p['Velocidad']:.0f}** · ⭐ Total: **{p['Total']:.0f}**")
 
 with tabs[1]:
-    st.subheader("Análisis descriptivo · preguntas que responden los gráficos")
+    st.subheader("Resultados del análisis")
     if df.empty:st.info("Selecciona al menos un Pokémon.")
     else:
-        st.markdown('<div class="question">Pregunta 1: ¿Qué tipo principal predomina entre los Pokémon filtrados?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">¿Qué tipos principales predominan en el conjunto seleccionado?</div>',unsafe_allow_html=True)
         counts=df["Tipo principal"].value_counts().rename_axis("Tipo").reset_index(name="Cantidad")
         st.plotly_chart(px.bar(counts,x="Tipo",y="Cantidad",color="Tipo",title="Frecuencia por tipo principal",labels={"Cantidad":"Cantidad de Pokémon"},template="plotly_dark"),use_container_width=True)
-        st.markdown('<div class="question">Pregunta 2: ¿Cómo se distribuye el ataque en esta muestra?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">¿Cómo se distribuyen los valores de ataque base?</div>',unsafe_allow_html=True)
         nbins=12
         fig=px.histogram(df,x="Ataque",nbins=nbins,title="Distribución de ataque base",template="plotly_dark")
         fig.update_layout(xaxis_title="Ataque (puntos base)",yaxis_title="Número de Pokémon")
         st.plotly_chart(fig,use_container_width=True)
-        st.markdown('<div class="question">Pregunta 3: ¿Cómo se reparten los tipos principales?</div>',unsafe_allow_html=True)
+        st.markdown('<div class="question">¿Qué proporción representa cada tipo principal?</div>',unsafe_allow_html=True)
         st.plotly_chart(px.pie(counts,names="Tipo",values="Cantidad",hole=.52,title="Proporción de tipos principales",template="plotly_dark"),use_container_width=True)
-        st.caption("Estos tres gráficos muestran: cuántos Pokémon hay de cada tipo, cómo se reparte el ataque y qué proporción representa cada tipo.")
+        st.caption("Las visualizaciones permiten interpretar frecuencias por tipo, distribución del ataque base y proporción de cada categoría.")
+        st.subheader("Resultados destacados")
+        for result in findings(df):
+            st.write("• "+result)
 
 with tabs[2]:
     st.subheader("Comparación entre Pokémon")
-    st.write("Elige entre dos y cuatro Pokémon del conjunto filtrado. El gráfico compara sus seis estadísticas base.")
+    st.write("Seleccione entre dos y cuatro Pokémon del conjunto filtrado para comparar sus seis estadísticas base.")
     available_names=df["Nombre"].tolist()
     default_names=available_names[:2] if len(available_names)>=2 else available_names
     chosen_names=st.multiselect(
-        "Pokémon que quieres comparar",
+        "Pokémon seleccionados para la comparación",
         available_names,
         default=default_names,
         max_selections=4,
         help="Selecciona al menos dos Pokémon para ver sus estadísticas lado a lado."
     )
     winner_stat=st.selectbox(
-        "Estadística para identificar al valor más alto",
+        "Estadística destacada",
         STATS,
         index=1,
         help="El resultado se calcula solo con los Pokémon que seleccionaste."
@@ -203,12 +208,12 @@ with tabs[3]:
     )
     st.download_button("⬇️ Respaldo CSV real (todos los datos cargados)",raw.to_csv(index=False).encode("utf-8-sig"),file_name="pokemon_respaldo_real.csv",mime="text/csv")
     st.download_button("⬇️ Exportar selección filtrada",df.to_csv(index=False).encode("utf-8-sig"),file_name="pokemon_filtrado.csv",mime="text/csv")
-    with st.expander("Revisión de calidad de los datos (para explicar a la profesora)"):
+    with st.expander("Calidad y preparación de los datos"):
         quality=pd.DataFrame({"Columna":raw.columns,"Tipo":[str(raw[c].dtype) for c in raw.columns],"Faltantes":[int(raw[c].isna().sum()) for c in raw.columns]})
         st.dataframe(quality,hide_index=True,use_container_width=True)
         st.metric("Identificadores duplicados",int(raw["ID"].duplicated().sum()))
-        st.write("Antes de crear los gráficos, Pandas revisa datos faltantes, elimina identificadores repetidos y convierte las estadísticas a números.")
-    with st.expander("Ver explicación de las variables (solo si la profesora lo solicita)"):
+        st.write("Pandas revisa valores faltantes, elimina identificadores repetidos y convierte las estadísticas a valores numéricos antes del análisis.")
+    with st.expander("Diccionario de variables"):
         st.subheader("📚 Diccionario de variables: nombre, tipo y significado")
         dictionary = {
             "ID": ("Entero", "Identificador numérico del Pokémon en PokéAPI", "PokéAPI"),
