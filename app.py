@@ -29,7 +29,6 @@ st.markdown("""<style>
 
 st.markdown('<div class="hero"><h1>⚡ PokéLab <span style="color:#99f2ff">Análisis</span></h1><p>Una Pokédex interactiva para investigar estadísticas, tipos y diferencias entre Pokémon · Martín Vásquez & Lizandro Delgado</p></div>',unsafe_allow_html=True)
 st.caption("Fuente: [PokéAPI](https://pokeapi.co/) · [Documentación oficial](https://pokeapi.co/docs/v2). Los indicadores corresponden a estadísticas base de los videojuegos, no al daño de combate.")
-st.info("**Cómo usar este dashboard:** 1. Elige cuántos Pokémon quieres cargar. 2. Usa los filtros de la izquierda para buscar o comparar. 3. Revisa las pestañas para ver gráficos, datos y resultados. Cada filtro actualiza la información automáticamente.")
 
 @st.cache_data(ttl=86400,show_spinner=False)
 def get_pokemon(count):
@@ -67,19 +66,18 @@ with st.sidebar:
     st.divider()
     st.subheader("Elige qué quieres ver")
     selected_type=st.selectbox(
-        "Tipo de Pokémon",
+        "Tipo que quieres analizar",
         ["Todos los tipos",*all_types],
-        help="Elige un tipo para ver solo esos Pokémon, o deja 'Todos los tipos' para ver el conjunto completo."
+        help="El tipo elegido cambia los resultados y los gráficos. “Todos los tipos” analiza los 151 Pokémon."
     )
     selected_types=[] if selected_type=="Todos los tipos" else [selected_type]
-    pokemon_options=["Todos los Pokémon",*sorted(raw["Nombre"].tolist())]
+    pokemon_options=["Ningún Pokémon seleccionado",*sorted(raw["Nombre"].tolist())]
     selected_name=st.selectbox(
-        "Busca y elige un Pokémon",
+        "Consultar la ficha de un Pokémon",
         pokemon_options,
-        help="Puedes escribir dentro de la lista para encontrar un nombre rápidamente."
+        help="Escribe dentro de la lista para encontrarlo. Esta ficha no cambia los gráficos generales."
     )
-    search="" if selected_name=="Todos los Pokémon" else selected_name
-    st.caption("Al elegir un tipo o un Pokémon, se actualizan las tarjetas, los números y los gráficos.")
+    st.caption("El tipo cambia el análisis. Elegir un Pokémon solo muestra su ficha con datos individuales.")
     atk=0
     speed=0
     dual=False
@@ -96,14 +94,10 @@ with st.sidebar:
     top_n=10
     show_average=True
 
-df=filter_data(raw,selected_types,search,atk,speed,dual,weight)
+df=filter_data(raw,selected_types,"",atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
 df=df.sort_values(sort,ascending=not descending,na_position="last")
-
-if df.empty and selected_type!="Todos los tipos" and selected_name!="Todos los Pokémon":
-    actual_types=raw.loc[raw["Nombre"]==selected_name,"Tipos"].iloc[0]
-    st.warning(f"**{selected_name}** es de tipo **{actual_types}**, no de tipo **{selected_type}**. Por eso no hay resultados: los dos filtros se aplican al mismo tiempo.")
-    st.info("Prueba dejar el tipo en “Todos los tipos” para ver ese Pokémon, o deja “Todos los Pokémon” para explorar el tipo seleccionado.")
+selected_pokemon=None if selected_name=="Ningún Pokémon seleccionado" else raw.loc[raw["Nombre"]==selected_name].iloc[0]
 st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibles con tus filtros · Informe: {report_date.strftime('%d/%m/%Y')} · IDs 1–{n}")
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
@@ -112,6 +106,17 @@ tabs=st.tabs(["🏠 Explorar Pokémon","📊 Gráficos","🗂️ Datos"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
+    if selected_pokemon is not None:
+        st.subheader(f"Ficha de {selected_pokemon["Nombre"]}")
+        ficha,datos_ficha=st.columns([1,2])
+        with ficha:
+            if str(selected_pokemon["Imagen"]).startswith("https://"):
+                st.image(selected_pokemon["Imagen"],use_container_width=True)
+        with datos_ficha:
+            st.write(f"**Tipos:** {selected_pokemon["Tipos"]}")
+            st.write(f"**Ataque:** {selected_pokemon["Ataque"]:.0f} · **Defensa:** {selected_pokemon["Defensa"]:.0f} · **Velocidad:** {selected_pokemon["Velocidad"]:.0f}")
+            st.write(f"**Total de estadísticas:** {selected_pokemon["Total"]:.0f}")
+        st.caption("Esta ficha muestra información individual y no modifica los gráficos generales.")
     if selected_type!="Todos los tipos":
         details=get_type_details(selected_type)
         if details:
