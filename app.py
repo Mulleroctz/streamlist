@@ -9,35 +9,36 @@ from data_utils import load,clean,filter_data,findings,STATS
 
 st.set_page_config(page_title="PokéLab | Análisis",page_icon="⚡",layout="wide",initial_sidebar_state="expanded")
 st.markdown("""<style>
-.stApp{background:radial-gradient(ellipse at 88% 0%,#26355b 0%,transparent 32%),linear-gradient(140deg,#0a1120,#10182a 65%,#111d32);color:#edf3ff}
+.stApp{background:radial-gradient(ellipse at 88% 0%,#26355b 0%,transparent 32%),linear-gradient(140deg,#0a1120,#10182a 65%,#111d32);color:#f7fbff}
 .block-container{max-width:1500px;padding-top:1.3rem}
-[data-testid="stSidebar"]{background:#101a2e}
-[data-testid="stMetric"]{background:linear-gradient(135deg,#1d2a46,#17243b);border:1px solid #34496d;border-radius:18px;padding:17px}
-[data-testid="stTabs"] button{font-size:1rem}
-.hero{padding:28px 34px;border-radius:24px;background:linear-gradient(115deg,#5b3678,#263e81 55%,#106378);border:1px solid #6574ab;margin-bottom:18px}
+[data-testid="stSidebar"]{background:#101a2e;border-right:1px solid #45658e}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:#f7fbff!important;font-weight:700!important}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,[data-testid="stSidebar"] small{color:#d5e5ff!important}
+[data-testid="stMetric"]{background:linear-gradient(135deg,#1d2a46,#17243b);border:1px solid #5576a1;border-radius:18px;padding:17px}
+[data-testid="stMetricLabel"] p{color:#dbeaff!important;font-weight:700}
+[data-testid="stMetricValue"]{color:#ffffff!important}
+[data-testid="stTabs"] button{font-size:1rem;color:#eef6ff!important;font-weight:650}
+.hero{padding:28px 34px;border-radius:24px;background:linear-gradient(115deg,#5b3678,#263e81 55%,#106378);border:1px solid #8fa9e1;margin-bottom:18px}
 .hero h1{color:#fff;font-size:2.65rem;letter-spacing:-.055em;margin:0}
-.hero p{color:#dceaff;font-size:1rem;margin:8px 0 0}
-.pokemon-card{background:#18243b;border:1px solid #324867;border-radius:20px;overflow:hidden;margin-bottom:14px;min-height:330px}
+.hero p{color:#f4f8ff;font-size:1rem;margin:8px 0 0}
+.pokemon-card{background:#18243b;border:1px solid #5576a1;border-radius:20px;overflow:hidden;margin-bottom:14px;min-height:330px}
 .pokemon-card img{display:block;height:185px;width:100%;object-fit:contain;background:radial-gradient(circle,#32456f 0%,#18243b 68%)}
-.pokemon-body{padding:15px}
-.pokemon-id{font-size:.72rem;letter-spacing:.07em;color:#a2c0e9}
-.pokemon-name{font-size:1.22rem;font-weight:800;color:#f4f7ff}
-.pokemon-type{display:inline-block;padding:4px 10px;margin-top:8px;background:#294563;border:1px solid #426b91;border-radius:16px;color:#cde9ff;font-size:.78rem}
-.pokemon-stats{margin-top:11px;font-size:.85rem;color:#c5d5f0}
-.question{padding:12px 16px;border-left:4px solid #7bd9e9;background:#17273e;border-radius:0 12px 12px 0;margin:15px 0}
+.question{padding:12px 16px;border-left:4px solid #7bd9e9;background:#1c3552;color:#f7fbff;border-radius:0 12px 12px 0;margin:15px 0}
 </style>""",unsafe_allow_html=True)
 
 st.markdown('<div class="hero"><h1>⚡ PokéLab <span style="color:#99f2ff">Análisis</span></h1><p>Una Pokédex interactiva para investigar estadísticas, tipos y diferencias entre Pokémon · Martín Vásquez & Lizandro Delgado</p></div>',unsafe_allow_html=True)
 st.caption("Fuente: [PokéAPI](https://pokeapi.co/) · [Documentación oficial](https://pokeapi.co/docs/v2). Los indicadores corresponden a estadísticas base de los videojuegos, no al daño de combate.")
+st.info("**Cómo usar este dashboard:** 1. Elige cuántos Pokémon quieres cargar. 2. Usa los filtros de la izquierda para buscar o comparar. 3. Revisa las pestañas para ver gráficos, datos y resultados. Cada filtro actualiza la información automáticamente.")
 
 @st.cache_data(ttl=86400,show_spinner=False)
 def get_pokemon(count):
     return load(count)
 
 with st.sidebar:
-    st.header("🎛️ Laboratorio de datos")
-    n=st.selectbox("Tamaño de muestra: primeros identificadores",[30,60,100,151,251,386],index=3,help="Los identificadores no constituyen una muestra aleatoria.")
-    if st.button("🔄 Actualizar PokéAPI",use_container_width=True):
+    st.header("🎮 Configura tu exploración")
+    st.caption("Paso 1: elige cuántos Pokémon deseas cargar. Para una presentación rápida, 151 es una buena opción.")
+    n=st.selectbox("¿Cuántos Pokémon quieres analizar?",[30,60,100,151,251,386],index=3,help="Se cargarán los primeros Pokémon de la Pokédex. No es una muestra aleatoria.")
+    if st.button("🔄 Recargar datos desde PokéAPI",use_container_width=True):
         get_pokemon.clear()
         st.rerun()
 try:
@@ -60,31 +61,35 @@ if failed:st.warning(f"Consulta parcial: {len(failed)} IDs no respondieron. Los 
 all_types=sorted(set(raw["Tipo principal"]) | (set(raw["Tipo secundario"])-{""}))
 max_weight=max(1,int(raw["Peso (kg)"].max())+1)
 with st.sidebar:
-    st.subheader("🔎 Filtros que modifican resultados")
-    selected_types=st.multiselect("Tipos Pokémon",all_types)
-    search=st.text_input("Buscar por nombre",placeholder="Ej.: pikachu")
-    atk=st.slider("Ataque mínimo",0,200,0,5)
-    speed=st.slider("Velocidad mínima",0,200,0,5)
-    dual=st.checkbox("Solo Pokémon de doble tipo")
+    st.divider()
+    st.subheader("🔎 Paso 2: elige qué Pokémon ver")
+    st.caption("Estos filtros cambian las tarjetas, los gráficos y la tabla automáticamente.")
+    selected_types=st.multiselect("Tipo de Pokémon (puedes elegir más de uno)",all_types,help="Por ejemplo: elige Planta para ver solo Pokémon de ese tipo.")
+    search=st.text_input("Buscar un Pokémon por nombre",placeholder="Ej.: pikachu")
+    atk=st.slider("Ataque mínimo (0 = sin filtro)",0,200,0,5)
+    speed=st.slider("Velocidad mínima (0 = sin filtro)",0,200,0,5)
+    dual=st.checkbox("Ver solo Pokémon con dos tipos")
     weight=st.number_input("Peso máximo en kg",min_value=1,max_value=max_weight,value=max_weight)
-    sort=st.selectbox("Ordenar catálogo",["ID","Total","Ataque","Velocidad","Defensa"],index=0)
-    descending=st.toggle("Mayor a menor",value=False)
-    cards_per_page=st.select_slider("Pokémon por página",options=[6,9,12,18],value=9)
+    sort=st.selectbox("Ordenar los Pokémon por",["ID","Total","Ataque","Velocidad","Defensa"],index=0)
+    descending=st.toggle("Mostrar de mayor a menor",value=False)
+    cards_per_page=st.select_slider("Pokémon que se muestran por página",options=[6,9,12,18],value=9)
     show_art=st.checkbox("Mostrar ilustraciones",value=True)
-    st.subheader("📅 Generaciones y fechas")
-    available_generations=sorted(raw["Generación"].dropna().astype(int).unique().tolist())
-    gen_selection=st.multiselect("Generaciones a incluir",available_generations,default=available_generations,
-        help="Filtra los Pokémon introducidos en las generaciones seleccionadas.")
-    available_years=sorted(raw["Año debut generación"].dropna().astype(int).unique().tolist())
-    debut_range=st.select_slider("Años de debut de generación",options=available_years,
-        value=(available_years[0],available_years[-1]),
-        help="Año en que debutaron los videojuegos de cada generación; NO es una fecha individual.")
-    report_date=st.date_input("Fecha del informe",value=date.today(),
-        help="Personaliza la fecha indicada en tu reporte. No filtra datos históricos inexistentes.")
-    st.subheader("🎨 Personaliza el análisis")
-    main_stat=st.selectbox("Estadística destacada",STATS,index=1)
-    top_n=st.slider("Cantidad de Pokémon en la clasificación",5,25,10)
-    show_average=st.checkbox("Mostrar media de la estadística destacada",value=True)
+
+    with st.expander("Opciones avanzadas: generaciones y fecha"):
+        st.caption("Úsalas solo si quieres un análisis más específico.")
+        available_generations=sorted(raw["Generación"].dropna().astype(int).unique().tolist())
+        gen_selection=st.multiselect("Generaciones que quieres incluir",available_generations,default=available_generations,
+            help="La generación indica en qué etapa de los videojuegos apareció el Pokémon.")
+        available_years=sorted(raw["Año debut generación"].dropna().astype(int).unique().tolist())
+        debut_range=st.select_slider("Años de lanzamiento de las generaciones",options=available_years,
+            value=(available_years[0],available_years[-1]),
+            help="Estos años corresponden al lanzamiento de cada generación, no a una fecha individual del Pokémon.")
+        report_date=st.date_input("Fecha que aparecerá en el informe",value=date.today())
+
+    with st.expander("Personalizar los gráficos"):
+        main_stat=st.selectbox("Estadística principal que quieres destacar",STATS,index=1)
+        top_n=st.slider("Cantidad de Pokémon en la clasificación",5,25,10)
+        show_average=st.checkbox("Mostrar el promedio de esa estadística",value=True)
 
 df=filter_data(raw,selected_types,search,atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
@@ -93,7 +98,7 @@ st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibl
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
-tabs=st.tabs(["🏠 Pokédex","📊 Análisis","⚔️ Comparador","🔬 Relaciones","🗂️ Datos","🎓 Defensa"])
+tabs=st.tabs(["🏠 Ver Pokémon","📊 Ver gráficos","⚔️ Comparar Pokémon","🔬 Relación de estadísticas","🗂️ Datos y descarga","🎓 Practicar defensa"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
