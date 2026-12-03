@@ -61,18 +61,21 @@ all_types=sorted(set(raw["Tipo principal"]) | (set(raw["Tipo secundario"])-{""})
 max_weight=max(1,int(raw["Peso (kg)"].max())+1)
 with st.sidebar:
     st.divider()
-    st.subheader("Filtra de forma simple")
-    selected_types=st.multiselect(
-        "1. Elige un tipo (opcional)",
-        all_types,
-        help="Por ejemplo, selecciona Planta para ver solo Pokémon de tipo Planta."
+    st.subheader("Elige qué quieres ver")
+    selected_type=st.selectbox(
+        "Tipo de Pokémon",
+        ["Todos los tipos",*all_types],
+        help="Elige un tipo para ver solo esos Pokémon, o deja 'Todos los tipos' para ver el conjunto completo."
     )
-    search=st.text_input(
-        "2. Busca por nombre (opcional)",
-        placeholder="Ejemplo: pikachu",
-        help="Escribe el nombre de un Pokémon para encontrarlo rápidamente."
+    selected_types=[] if selected_type=="Todos los tipos" else [selected_type]
+    pokemon_options=["Todos los Pokémon",*sorted(raw["Nombre"].tolist())]
+    selected_name=st.selectbox(
+        "Busca y elige un Pokémon",
+        pokemon_options,
+        help="Puedes escribir dentro de la lista para encontrar un nombre rápidamente."
     )
-    st.caption("Al cambiar un filtro, se actualizan automáticamente las tarjetas, los números y los gráficos.")
+    search="" if selected_name=="Todos los Pokémon" else selected_name
+    st.caption("Al elegir un tipo o un Pokémon, se actualizan las tarjetas, los números y los gráficos.")
     atk=0
     speed=0
     dual=False
@@ -96,7 +99,7 @@ st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibl
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
-tabs=st.tabs(["🏠 Ver Pokémon","📊 Ver gráficos","⚔️ Comparar Pokémon","🔬 Relación de estadísticas","🗂️ Datos y descarga"])
+tabs=st.tabs(["🏠 Explorar Pokémon","📊 Gráficos","🗂️ Datos"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
@@ -136,74 +139,24 @@ with tabs[1]:
         st.plotly_chart(fig,use_container_width=True)
         st.markdown('<div class="question">Pregunta 3: ¿Cómo se reparten los tipos principales?</div>',unsafe_allow_html=True)
         st.plotly_chart(px.pie(counts,names="Tipo",values="Cantidad",hole=.52,title="Proporción de tipos principales",template="plotly_dark"),use_container_width=True)
-        st.subheader("Top 10 Pokémon con mayor ataque")
-        ranking=df.nlargest(10,"Ataque")
-        st.plotly_chart(px.bar(ranking,x="Ataque",y="Nombre",orientation="h",color="Ataque",
-            title="Los 10 Pokémon con mayor ataque",template="plotly_dark").update_layout(yaxis={"categoryorder":"total ascending"}),use_container_width=True)
-        st.metric("Ataque promedio de los Pokémon mostrados",f"{df['Ataque'].mean():.1f} puntos base")
-        st.subheader("Hallazgos automáticos basados en tus filtros")
-        for result in findings(df):st.write("• "+result)
+        st.caption("Estos tres gráficos muestran: cuántos Pokémon hay de cada tipo, cómo se reparte el ataque y qué proporción representa cada tipo.")
 
 with tabs[2]:
-    st.subheader("Comparación entre 2 y 4 Pokémon")
-    choices=st.multiselect("Pokémon para comparar",df["Nombre"].tolist(),default=df["Nombre"].tolist()[:2],max_selections=4)
-    winner_stat=st.selectbox("Estadística que define al ganador",STATS)
-    if len(choices)<2:st.info("Elige al menos dos Pokémon.")
-    else:
-        chosen=df[df["Nombre"].isin(choices)]
-        melted=chosen.melt(id_vars="Nombre",value_vars=STATS,var_name="Estadística",value_name="Puntos")
-        st.plotly_chart(px.bar(melted,x="Estadística",y="Puntos",color="Nombre",barmode="group",title="Comparación de seis estadísticas base",template="plotly_dark"),use_container_width=True)
-        best=chosen.nlargest(1,winner_stat).iloc[0]
-        st.success(f"Mayor {winner_stat.lower()}: {best['Nombre']} ({best[winner_stat]:.0f} puntos).")
-        for column,(_,p) in zip(st.columns(len(chosen)),chosen.iterrows()):
-            with column:
-                image_url=str(p["Imagen"])
-                if show_art:
-                    if image_url.startswith("https://"):
-                        st.image(image_url, use_container_width=True)
-                    else:
-                        st.caption("Ilustración no disponible")
-                st.write(f"**{p['Nombre']}** · {p['Tipos']}")
-        st.dataframe(chosen[["Nombre","Tipos",*STATS,"Total"]],hide_index=True,use_container_width=True)
-
-with tabs[3]:
-    st.subheader("Relación entre ataque y velocidad")
-    if df.empty:st.info("Selecciona filtros menos restrictivos.")
-    else:
-        st.markdown('<div class="question">¿Los Pokémon con mayor ataque también suelen tener mayor velocidad?</div>',unsafe_allow_html=True)
-        x="Ataque"
-        y="Velocidad"
-        st.plotly_chart(px.scatter(df,x=x,y=y,color="Tipo principal",hover_name="Nombre",size="Total",size_max=19,title=f"Relación descriptiva: {x} y {y}",template="plotly_dark"),use_container_width=True)
-        if len(df)>2 and x!=y:
-            corr=df[[x,y]].corr().iloc[0,1]
-            if pd.notna(corr):st.metric("Correlación de Pearson",f"{corr:.2f}")
-        st.caption("La correlación indica asociación lineal; no demuestra que una estadística provoque la otra.")
-        st.markdown('<div class="question">Pregunta 5: ¿Qué tipos presentan más diferencias en el total de estadísticas?</div>',unsafe_allow_html=True)
-        st.plotly_chart(px.box(df,x="Tipo principal",y="Total",points="outliers",title="Distribución del total por tipo principal",template="plotly_dark"),use_container_width=True)
-        st.markdown('<div class="question">Pregunta 6: ¿Cómo varía el ataque promedio entre tipos?</div>',unsafe_allow_html=True)
-        grouped=df.groupby("Tipo principal",as_index=False).agg(Cantidad=("ID","count"),Ataque_promedio=("Ataque","mean"),Velocidad_promedio=("Velocidad","mean")).round(1)
-        st.dataframe(grouped.sort_values("Ataque_promedio",ascending=False),hide_index=True,use_container_width=True)
-        st.caption("Los grupos pequeños se interpretan con cautela: el promedio puede variar mucho.")
-
-with tabs[4]:
     st.subheader("Control de calidad, tabla y descarga")
-    options=["Imagen","ID","Nombre","Tipos","Generación","Año debut generación","Tipo principal","Tipo secundario",*STATS,"Total","Altura (m)","Peso (kg)","Habilidades"]
-    visible=st.multiselect("Columnas visibles",options,default=["Imagen","ID","Nombre","Tipos","Ataque","Defensa","Velocidad","Total"])
-    if visible:
-        st.dataframe(
-            df[visible],
-            hide_index=True,
-            use_container_width=True,
-            column_config={"Imagen": st.column_config.ImageColumn("Imagen oficial",width="medium",help="Ilustración oficial obtenida desde PokéAPI")}
-        )
+    st.write("Aquí puedes revisar los datos que usan los gráficos.")
+    st.dataframe(
+        df[["Imagen","ID","Nombre","Tipos","Ataque","Defensa","Velocidad","Total"]],
+        hide_index=True,
+        use_container_width=True,
+        column_config={"Imagen": st.column_config.ImageColumn("Imagen oficial",width="medium")}
+    )
     st.download_button("⬇️ Respaldo CSV real (todos los datos cargados)",raw.to_csv(index=False).encode("utf-8-sig"),file_name="pokemon_respaldo_real.csv",mime="text/csv")
     st.download_button("⬇️ Exportar selección filtrada",df.to_csv(index=False).encode("utf-8-sig"),file_name="pokemon_filtrado.csv",mime="text/csv")
-    quality=pd.DataFrame({"Columna":raw.columns,"Tipo":[str(raw[c].dtype) for c in raw.columns],"Faltantes":[int(raw[c].isna().sum()) for c in raw.columns]})
-    st.dataframe(quality,hide_index=True,use_container_width=True)
-    st.metric("Identificadores duplicados",int(raw["ID"].duplicated().sum()))
-    with st.expander("¿Qué limpieza se hizo?"):
-        st.write("Pandas convierte las estadísticas a números, comprueba valores ausentes, elimina IDs duplicados y calcula el total sumando las seis estadísticas base. Si una estadística está ausente, no se calcula un total engañoso.")
-
+    with st.expander("Revisión de calidad de los datos (para explicar a la profesora)"):
+        quality=pd.DataFrame({"Columna":raw.columns,"Tipo":[str(raw[c].dtype) for c in raw.columns],"Faltantes":[int(raw[c].isna().sum()) for c in raw.columns]})
+        st.dataframe(quality,hide_index=True,use_container_width=True)
+        st.metric("Identificadores duplicados",int(raw["ID"].duplicated().sum()))
+        st.write("Antes de crear los gráficos, Pandas revisa datos faltantes, elimina identificadores repetidos y convierte las estadísticas a números.")
     with st.expander("Ver explicación de las variables (solo si la profesora lo solicita)"):
         st.subheader("📚 Diccionario de variables: nombre, tipo y significado")
         dictionary = {
