@@ -1,10 +1,14 @@
 """PokéLab Análisis · Solemne 3 · Martín Vásquez y Lizandro Delgado."""
 import html
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from data_utils import load,clean,filter_data,findings,type_details,STATS
+
+# Ruta del respaldo real para cuando PokéAPI no esté disponible.
+BACKUP_CSV = Path(__file__).parent / "pokemon_respaldo_real.csv"
 
 st.set_page_config(page_title="PokéLab | Análisis",page_icon="⚡",layout="wide",initial_sidebar_state="expanded")
 st.markdown("""<style>
@@ -30,6 +34,7 @@ st.markdown('<div class="hero"><h1>⚡ PokéLab <span style="color:#99f2ff">Aná
 st.caption("Fuente: [PokéAPI](https://pokeapi.co/) · [Documentación oficial](https://pokeapi.co/docs/v2). Los indicadores corresponden a estadísticas base de los videojuegos, no al daño de combate.")
 st.markdown('<div class="question"><strong>Propósito del análisis.</strong> Explorar las estadísticas base de los primeros 151 Pokémon para identificar la distribución de sus tipos, analizar el ataque y comparar atributos entre Pokémon seleccionados.</div>',unsafe_allow_html=True)
 
+# Guardamos temporalmente la consulta para no repetir solicitudes.
 @st.cache_data(ttl=86400,show_spinner=False)
 def get_pokemon(count):
     return load(count)
@@ -47,19 +52,26 @@ with st.sidebar:
         get_type_details.clear()
         st.rerun()
     n=151
+# Consultamos la API; si falla, abrimos la copia real incluida en el proyecto.
 try:
     with st.spinner("Obteniendo datos oficiales de PokéAPI…"):
         raw,failed=get_pokemon(n)
     source="PokéAPI"
 except Exception as exc:
-    st.error(f"PokéAPI no respondió: {exc}")
-    st.info("Para trabajar sin internet, carga un CSV real previamente exportado desde esta aplicación. No se inventan registros.")
-    uploaded=st.file_uploader("CSV real de respaldo",type="csv")
-    if uploaded is None:st.stop()
-    try:raw=clean(pd.read_csv(uploaded))
-    except Exception as exc:st.error(f"CSV inválido: {exc}");st.stop()
-    source="CSV de respaldo"
-    failed=[]
+    if BACKUP_CSV.exists():
+        raw=clean(pd.read_csv(BACKUP_CSV))
+        source="CSV de respaldo real de PokéAPI"
+        failed=[]
+        st.warning("PokéAPI no respondió. Se está utilizando el respaldo real incluido en el proyecto.")
+    else:
+        st.error(f"PokéAPI no respondió: {exc}")
+        st.info("No se encontró un respaldo local. Puedes cargar un CSV real exportado previamente.")
+        uploaded=st.file_uploader("CSV real de respaldo",type="csv")
+        if uploaded is None:st.stop()
+        try:raw=clean(pd.read_csv(uploaded))
+        except Exception as exc:st.error(f"CSV inválido: {exc}");st.stop()
+        source="CSV de respaldo cargado"
+        failed=[]
 
 if raw.empty:st.warning("La fuente no contiene registros útiles.");st.stop()
 if failed:st.warning(f"Consulta parcial: {len(failed)} IDs no respondieron. Los gráficos utilizan exclusivamente los {len(raw)} registros recibidos.")
@@ -100,13 +112,16 @@ with st.sidebar:
     top_n=10
     show_average=True
 
+# Aplicamos los filtros antes de calcular indicadores, tabla y gráficos.
 df=filter_data(raw,selected_types,"",atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
 df=df.sort_values(sort,ascending=not descending,na_position="last")
 st.caption(f"Fuente: {source} · Cobertura: IDs 1–{n} · {len(df)} Pokémon incluidos en el análisis actual.")
+# Los indicadores resumen el conjunto filtrado.
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
+# Separamos exploración, análisis, comparación y datos.
 tabs=st.tabs(["🏠 Explorar Pokémon","📊 Análisis y gráficos","⚔️ Comparar Pokémon","🗂️ Datos"])
 
 with tabs[0]:
