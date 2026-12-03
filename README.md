@@ -1,3 +1,7 @@
+## Dashboard publicado
+
+[Abre PokéLab Análisis en Streamlit Community Cloud](https://streamlistejemplo.streamlit.app/)
+
 # PokéLab Analytics — Solemne 3
 
 **Integrantes:** Martín Vásquez y Lizandro Delgado.
