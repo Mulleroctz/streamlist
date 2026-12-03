@@ -11,9 +11,10 @@ st.set_page_config(page_title="PokéLab | Análisis",page_icon="⚡",layout="wid
 st.markdown("""<style>
 .stApp{background:radial-gradient(ellipse at 88% 0%,#26355b 0%,transparent 32%),linear-gradient(140deg,#0a1120,#10182a 65%,#111d32);color:#f7fbff}
 .block-container{max-width:1500px;padding-top:1.3rem}
-[data-testid="stSidebar"]{background:#101a2e;border-right:1px solid #45658e}
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:#f7fbff!important;font-weight:700!important}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,[data-testid="stSidebar"] small{color:#d5e5ff!important}
+[data-testid="stSidebar"]{background:#f8fafc;border-right:1px solid #cbd5e1}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3,[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:#0f172a!important;font-weight:700!important}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{font-weight:500!important}
+[data-testid="stSidebar"] .stButton button{background:#1d4ed8;color:#ffffff!important;border:0;font-weight:700}
 [data-testid="stMetric"]{background:linear-gradient(135deg,#1d2a46,#17243b);border:1px solid #5576a1;border-radius:18px;padding:17px}
 [data-testid="stMetricLabel"] p{color:#dbeaff!important;font-weight:700}
 [data-testid="stMetricValue"]{color:#ffffff!important}
@@ -35,12 +36,10 @@ def get_pokemon(count):
     return load(count)
 
 with st.sidebar:
-    st.header("🎮 Configura tu exploración")
-    st.caption("Paso 1: elige cuántos Pokémon deseas cargar. Para una presentación rápida, 151 es una buena opción.")
-    n=st.selectbox("¿Cuántos Pokémon quieres analizar?",[30,60,100,151,251,386],index=3,help="Se cargarán los primeros Pokémon de la Pokédex. No es una muestra aleatoria.")
-    if st.button("🔄 Recargar datos desde PokéAPI",use_container_width=True):
-        get_pokemon.clear()
-        st.rerun()
+    st.header("🔎 Explora los Pokémon")
+    st.write("Este dashboard analiza los primeros **151 Pokémon** de la Pokédex.")
+    st.caption("Usa los dos filtros de abajo. Si no eliges nada, verás a todos los Pokémon.")
+    n=151
 try:
     with st.spinner("Obteniendo datos oficiales de PokéAPI…"):
         raw,failed=get_pokemon(n)
@@ -62,34 +61,33 @@ all_types=sorted(set(raw["Tipo principal"]) | (set(raw["Tipo secundario"])-{""})
 max_weight=max(1,int(raw["Peso (kg)"].max())+1)
 with st.sidebar:
     st.divider()
-    st.subheader("🔎 Paso 2: elige qué Pokémon ver")
-    st.caption("Estos filtros cambian las tarjetas, los gráficos y la tabla automáticamente.")
-    selected_types=st.multiselect("Tipo de Pokémon (puedes elegir más de uno)",all_types,help="Por ejemplo: elige Planta para ver solo Pokémon de ese tipo.")
-    search=st.text_input("Buscar un Pokémon por nombre",placeholder="Ej.: pikachu")
-    atk=st.slider("Ataque mínimo (0 = sin filtro)",0,200,0,5)
-    speed=st.slider("Velocidad mínima (0 = sin filtro)",0,200,0,5)
-    dual=st.checkbox("Ver solo Pokémon con dos tipos")
-    weight=st.number_input("Peso máximo en kg",min_value=1,max_value=max_weight,value=max_weight)
-    sort=st.selectbox("Ordenar los Pokémon por",["ID","Total","Ataque","Velocidad","Defensa"],index=0)
-    descending=st.toggle("Mostrar de mayor a menor",value=False)
-    cards_per_page=st.select_slider("Pokémon que se muestran por página",options=[6,9,12,18],value=9)
-    show_art=st.checkbox("Mostrar ilustraciones",value=True)
-
-    with st.expander("Opciones avanzadas: generaciones y fecha"):
-        st.caption("Úsalas solo si quieres un análisis más específico.")
-        available_generations=sorted(raw["Generación"].dropna().astype(int).unique().tolist())
-        gen_selection=st.multiselect("Generaciones que quieres incluir",available_generations,default=available_generations,
-            help="La generación indica en qué etapa de los videojuegos apareció el Pokémon.")
-        available_years=sorted(raw["Año debut generación"].dropna().astype(int).unique().tolist())
-        debut_range=st.select_slider("Años de lanzamiento de las generaciones",options=available_years,
-            value=(available_years[0],available_years[-1]),
-            help="Estos años corresponden al lanzamiento de cada generación, no a una fecha individual del Pokémon.")
-        report_date=st.date_input("Fecha que aparecerá en el informe",value=date.today())
-
-    with st.expander("Personalizar los gráficos"):
-        main_stat=st.selectbox("Estadística principal que quieres destacar",STATS,index=1)
-        top_n=st.slider("Cantidad de Pokémon en la clasificación",5,25,10)
-        show_average=st.checkbox("Mostrar el promedio de esa estadística",value=True)
+    st.subheader("Filtra de forma simple")
+    selected_types=st.multiselect(
+        "1. Elige un tipo (opcional)",
+        all_types,
+        help="Por ejemplo, selecciona Planta para ver solo Pokémon de tipo Planta."
+    )
+    search=st.text_input(
+        "2. Busca por nombre (opcional)",
+        placeholder="Ejemplo: pikachu",
+        help="Escribe el nombre de un Pokémon para encontrarlo rápidamente."
+    )
+    st.caption("Al cambiar un filtro, se actualizan automáticamente las tarjetas, los números y los gráficos.")
+    atk=0
+    speed=0
+    dual=False
+    weight=max_weight
+    sort="ID"
+    descending=False
+    cards_per_page=9
+    show_art=True
+    gen_selection=sorted(raw["Generación"].dropna().astype(int).unique().tolist())
+    available_years=sorted(raw["Año debut generación"].dropna().astype(int).unique().tolist())
+    debut_range=(available_years[0],available_years[-1])
+    report_date=date.today()
+    main_stat="Ataque"
+    top_n=10
+    show_average=True
 
 df=filter_data(raw,selected_types,search,atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
@@ -98,7 +96,7 @@ st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibl
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
-tabs=st.tabs(["🏠 Ver Pokémon","📊 Ver gráficos","⚔️ Comparar Pokémon","🔬 Relación de estadísticas","🗂️ Datos y descarga","🎓 Practicar defensa"])
+tabs=st.tabs(["🏠 Ver Pokémon","📊 Ver gráficos","⚔️ Comparar Pokémon","🔬 Relación de estadísticas","🗂️ Datos y descarga"])
 
 with tabs[0]:
     st.subheader("Pokédex visual · explora los registros")
@@ -253,27 +251,5 @@ with tabs[4]:
     )
     st.caption("Diferencia importante: las variables de la API son datos observados; Total, Generación y el año son valores derivados o enriquecidos.")
 
-with tabs[5]:
-    st.subheader("Entrenamiento para la presentación y defensa")
-    st.markdown("**Ruta fácil de recordar:** API → DataFrame → limpiar → filtrar → calcular → visualizar.")
-    q=st.selectbox("Pregunta que podría hacer la profesora",["¿De dónde vienen los datos?","¿Qué es un DataFrame?","¿Cómo funciona el filtro de tipo?","¿Para qué sirve groupby?","¿Por qué un histograma?","¿Qué muestra la dispersión?","¿Por qué no se inventan datos?"])
-    answers={
-        "¿De dónde vienen los datos?":"requests.get consulta PokéAPI y transforma la respuesta JSON en un registro de pandas.",
-        "¿Qué es un DataFrame?":"Una tabla de pandas: cada fila es un Pokémon y cada columna es una característica.",
-        "¿Cómo funciona el filtro de tipo?":"El componente multiselect elige tipos y filter_data conserva filas que coinciden; indicadores y gráficos reciben la tabla filtrada.",
-        "¿Para qué sirve groupby?":"Agrupa Pokémon por tipo y permite calcular promedios o cantidades de cada grupo.",
-        "¿Por qué un histograma?":"Para ver cuántos Pokémon tienen valores de ataque dentro de intervalos.",
-        "¿Qué muestra la dispersión?":"Cada punto es un Pokémon; compara dos estadísticas y ayuda a visualizar asociación.",
-        "¿Por qué no se inventan datos?":"Los resultados provienen de PokéAPI; si la consulta falla se pide un CSV real exportado previamente."}
-    if st.checkbox("Revelar respuesta"):st.info(answers[q])
-    with st.form("practica"):
-        answer=st.radio("¿Qué función permite seleccionar varios tipos?",["st.metric","st.multiselect","st.title"],index=None)
-        personal=st.text_area("Explica en tus palabras qué ocurre al cambiar un filtro")
-        submitted=st.form_submit_button("Comprobar")
-    if submitted:
-        if answer=="st.multiselect":st.success("Correcto: multiselect permite elegir varias opciones.")
-        else:st.error("Correcta: st.multiselect.")
-        if personal.strip():st.info("Ahora demuéstralo en vivo cambiando el filtro de ataque mínimo.")
-    st.feedback("thumbs")
 st.divider()
 st.caption("PokéLab Análisis · Solemne 3 · Martín Vásquez y Lizandro Delgado · Fuente: PokéAPI")
