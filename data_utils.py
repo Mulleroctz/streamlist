@@ -14,6 +14,26 @@ TYPE_ES = {
     "rock":"Roca", "ghost":"Fantasma", "dragon":"Dragón", "dark":"Siniestro",
     "steel":"Acero", "fairy":"Hada"
 }
+ES_TO_TYPE = {spanish:english for english,spanish in TYPE_ES.items()}
+
+def type_details(type_name):
+    """Relaciones de daño para un tipo, obtenidas directamente de PokéAPI."""
+    slug=ES_TO_TYPE.get(type_name)
+    if not slug:
+        return None
+    try:
+        r=requests.get(f"https://pokeapi.co/api/v2/type/{slug}/",timeout=12)
+        r.raise_for_status()
+        relations=r.json().get("damage_relations",{})
+        def translate(key):
+            return [TYPE_ES.get(item["name"],item["name"]) for item in relations.get(key,[])]
+        return {
+            "fuerte_contra":translate("double_damage_to"),
+            "debil_contra":translate("double_damage_from"),
+            "resiste":translate("half_damage_from")
+        }
+    except (requests.RequestException,ValueError,KeyError):
+        return None
 
 def translated_ability(slug):
     """Nombre oficial en español, consultado en PokéAPI. Sin inventar traducciones."""
