@@ -1,6 +1,5 @@
 """PokéLab Análisis · Solemne 3 · Martín Vásquez y Lizandro Delgado."""
 import html
-from datetime import date
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -71,9 +70,9 @@ with st.sidebar:
     st.divider()
     st.subheader("Filtros del análisis")
     selected_type=st.selectbox(
-        "Tipo principal",
+        "Tipo de Pokémon",
         ["Todos los tipos",*all_types],
-        help="Restringe el análisis a los Pokémon cuyo tipo principal coincide con la selección."
+        help="Restringe el análisis a los Pokémon que poseen el tipo seleccionado."
     )
     selected_types=[] if selected_type=="Todos los tipos" else [selected_type]
     min_attack=st.slider(
@@ -97,7 +96,6 @@ with st.sidebar:
     gen_selection=sorted(raw["Generación"].dropna().astype(int).unique().tolist())
     available_years=sorted(raw["Año debut generación"].dropna().astype(int).unique().tolist())
     debut_range=(available_years[0],available_years[-1])
-    report_date=date.today()
     main_stat="Ataque"
     top_n=10
     show_average=True
@@ -105,7 +103,7 @@ with st.sidebar:
 df=filter_data(raw,selected_types,"",atk,speed,dual,weight)
 df=df[df["Generación"].isin(gen_selection) & df["Año debut generación"].between(*debut_range)]
 df=df.sort_values(sort,ascending=not descending,na_position="last")
-st.caption(f"Datos: {source} · {len(raw)} Pokémon cargados · {len(df)} visibles con tus filtros · Informe: {report_date.strftime('%d/%m/%Y')} · IDs 1–{n}")
+st.caption(f"Fuente: {source} · Cobertura: IDs 1–{n} · {len(df)} Pokémon incluidos en el análisis actual.")
 metrics=st.columns(5)
 values=[str(len(df)),f"{df['Ataque'].mean():.1f}" if len(df) else "—",f"{df['Defensa'].mean():.1f}" if len(df) else "—",f"{df['Velocidad'].mean():.1f}" if len(df) else "—",f"{df['Total'].mean():.1f}" if len(df) else "—"]
 for col,label,value in zip(metrics,["🎮 Pokémon","⚔️ Ataque medio","🛡️ Defensa media","💨 Velocidad media","⭐ Total medio"],values):col.metric(label,value)
@@ -147,22 +145,39 @@ with tabs[0]:
 
 with tabs[1]:
     st.subheader("Resultados del análisis")
-    if df.empty:st.info("Selecciona al menos un Pokémon.")
+    if df.empty:
+        st.info("No hay registros que cumplan los filtros seleccionados.")
     else:
-        st.markdown('<div class="question">¿Qué tipos principales predominan en el conjunto seleccionado?</div>',unsafe_allow_html=True)
-        counts=df["Tipo principal"].value_counts().rename_axis("Tipo").reset_index(name="Cantidad")
-        st.plotly_chart(px.bar(counts,x="Tipo",y="Cantidad",color="Tipo",title="Frecuencia por tipo principal",labels={"Cantidad":"Cantidad de Pokémon"},template="plotly_dark"),use_container_width=True)
-        st.markdown('<div class="question">¿Cómo se distribuyen los valores de ataque base?</div>',unsafe_allow_html=True)
-        nbins=12
-        fig=px.histogram(df,x="Ataque",nbins=nbins,title="Distribución de ataque base",template="plotly_dark")
-        fig.update_layout(xaxis_title="Ataque (puntos base)",yaxis_title="Número de Pokémon")
-        st.plotly_chart(fig,use_container_width=True)
-        st.markdown('<div class="question">¿Qué proporción representa cada tipo principal?</div>',unsafe_allow_html=True)
-        st.plotly_chart(px.pie(counts,names="Tipo",values="Cantidad",hole=.52,title="Proporción de tipos principales",template="plotly_dark"),use_container_width=True)
-        st.caption("Las visualizaciones permiten interpretar frecuencias por tipo, distribución del ataque base y proporción de cada categoría.")
+        st.markdown('<div class="question">¿Qué Pokémon presentan el mayor total de estadísticas base dentro del conjunto analizado?</div>',unsafe_allow_html=True)
+        ranking=df.nlargest(10,"Total").sort_values("Total")
+        fig_rank=px.bar(
+            ranking,x="Total",y="Nombre",orientation="h",color="Tipo principal",
+            title="Diez Pokémon con mayor total de estadísticas base",
+            labels={"Total":"Total de puntos base","Nombre":"Pokémon"},
+            template="plotly_dark"
+        )
+        st.plotly_chart(fig_rank,use_container_width=True)
+
+        st.markdown('<div class="question">¿Cómo se distribuye el ataque base de los Pokémon seleccionados?</div>',unsafe_allow_html=True)
+        fig_hist=px.histogram(
+            df,x="Ataque",nbins=12,color="Tipo principal",
+            title="Distribución del ataque base",template="plotly_dark",
+            labels={"Ataque":"Ataque base","count":"Cantidad de Pokémon"}
+        )
+        st.plotly_chart(fig_hist,use_container_width=True)
+
+        st.markdown('<div class="question">¿Existe una relación visible entre ataque y velocidad?</div>',unsafe_allow_html=True)
+        fig_scatter=px.scatter(
+            df,x="Ataque",y="Velocidad",color="Tipo principal",hover_name="Nombre",
+            size="Total",size_max=18,title="Relación entre ataque y velocidad",
+            template="plotly_dark",labels={"Ataque":"Ataque base","Velocidad":"Velocidad base"}
+        )
+        st.plotly_chart(fig_scatter,use_container_width=True)
+
         st.subheader("Resultados destacados")
         for result in findings(df):
             st.write("• "+result)
+        st.caption("Los gráficos muestran asociaciones y distribuciones; no demuestran causalidad entre las estadísticas.")
 
 with tabs[2]:
     st.subheader("Comparación entre Pokémon")
